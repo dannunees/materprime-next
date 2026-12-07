@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Mater Prime Headless
  * Description: Expõe o conteúdo do WordPress (posts, páginas, ACF, Redux, menus, Yoast) para o front-end Next.js e dispara a revalidação das páginas quando algo é salvo.
- * Version:     1.1.1
+ * Version:     1.1.2
  * Author:      Mater Prime
  * Requires PHP: 8.0
  *
@@ -24,6 +24,11 @@ $mph_uri = ($_SERVER['REQUEST_URI'] ?? '') . ' ' . ($_GET['rest_route'] ?? '');
 if (strpos($mph_uri, 'materprime/v1/route') !== false) {
     $GLOBALS['mph_original_ua'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
     $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+    // Com "Accept: application/json" o Cookie Notice (wp_is_json_request) não imprime o aviso
+    $_SERVER['HTTP_ACCEPT'] = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
+    // LiteSpeed Cache: nunca guardar estas respostas (o cache fica no Next.js)
+    if (!defined('LSCACHE_NO_CACHE')) define('LSCACHE_NO_CACHE', true);
+    if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
 }
 unset($mph_uri);
 

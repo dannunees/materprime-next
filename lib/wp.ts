@@ -33,7 +33,6 @@ function rewriteUrls(json: string): string {
 async function wpFetch(endpoint: string, tags: string[] = ["wp"]): Promise<unknown> {
   // User-Agent de navegador: plugins como o Cookie Notice escondem o aviso de cookies para "robôs"
   const headers: Record<string, string> = {
-    Accept: "application/json",
     "User-Agent":
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 MaterPrimeNext/1.0",
   };
@@ -57,7 +56,7 @@ export function normalizePath(slug?: string[]): string {
 /** Dados completos de uma rota (deduplicado entre generateMetadata e a página). */
 export const getRoute = cache(async (path: string, search?: string, paged?: string): Promise<RouteData> => {
   // "v": muda a chave de cache de proxies/plugins de cache do servidor do WordPress (ex.: LiteSpeed)
-  const qs = new URLSearchParams({ path, v: "2" });
+  const qs = new URLSearchParams({ path, v: "3" });
   if (search) qs.set("s", search);
   if (paged) qs.set("paged", paged);
   return (await wpFetch(`/materprime/v1/route?${qs.toString()}`)) as RouteData;

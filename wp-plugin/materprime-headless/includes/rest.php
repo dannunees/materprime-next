@@ -273,3 +273,17 @@ function mph_no_server_cache() {
         header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
     }
 }
+
+// Reforço para plugins de cache que decidem antes/depois do callback
+add_filter('rest_pre_dispatch', function ($result, $server, $request) {
+    if (strpos($request->get_route(), '/materprime/v1/') === 0) do_action('litespeed_control_set_nocache', 'materprime headless');
+    return $result;
+}, 0, 3);
+add_filter('rest_post_dispatch', function ($response, $server, $request) {
+    if ($response instanceof WP_REST_Response && strpos($request->get_route(), '/materprime/v1/') === 0) {
+        do_action('litespeed_control_set_nocache', 'materprime headless');
+        $response->header('X-LiteSpeed-Cache-Control', 'no-cache');
+        $response->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    }
+    return $response;
+}, 9999, 3);
