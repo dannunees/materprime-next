@@ -56,7 +56,8 @@ export function normalizePath(slug?: string[]): string {
 
 /** Dados completos de uma rota (deduplicado entre generateMetadata e a página). */
 export const getRoute = cache(async (path: string, search?: string, paged?: string): Promise<RouteData> => {
-  const qs = new URLSearchParams({ path });
+  // "v": muda a chave de cache de proxies/plugins de cache do servidor do WordPress (ex.: LiteSpeed)
+  const qs = new URLSearchParams({ path, v: "2" });
   if (search) qs.set("s", search);
   if (paged) qs.set("paged", paged);
   return (await wpFetch(`/materprime/v1/route?${qs.toString()}`)) as RouteData;

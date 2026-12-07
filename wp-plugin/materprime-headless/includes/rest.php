@@ -24,6 +24,7 @@ function mph_rest_auth(WP_REST_Request $request) {
 }
 
 function mph_rest_route(WP_REST_Request $request) {
+    mph_no_server_cache();
     $path = (string) $request->get_param('path');
     $path = '/' . ltrim(urldecode(parse_url($path, PHP_URL_PATH) ?: '/'), '/');
 
@@ -235,6 +236,7 @@ function mph_absolute_url($target) {
 }
 
 function mph_rest_paths() {
+    mph_no_server_cache();
     $types = array('page', 'post', 'regiao');
     $ids = get_posts(array(
         'post_type'      => $types,
@@ -255,4 +257,19 @@ function mph_rest_paths() {
         );
     }
     return new WP_REST_Response(array('paths' => $paths), 200);
+}
+
+
+/**
+ * Impede que plugins de cache (LiteSpeed, WP Rocket...) guardem as respostas do endpoint.
+ * O cache das páginas fica no Next.js (ISR) e é limpo pela revalidação; um segundo cache aqui
+ * entregaria conteúdo antigo ao Next mesmo depois de salvar no WordPress.
+ */
+function mph_no_server_cache() {
+    do_action('litespeed_control_set_nocache', 'materprime headless');
+    if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
+    if (!headers_sent()) {
+        header('X-LiteSpeed-Cache-Control: no-cache');
+        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    }
 }
