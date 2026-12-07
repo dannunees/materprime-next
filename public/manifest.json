@@ -1,0 +1,16 @@
+{
+    "short_name": "Clínica Mater Prime",
+    "name": "Clínica Mater Prime",
+    "start_url": "https://materprime.com.br/",
+    "icons": [
+        {
+            "src": "https://materprime.com.br/favicon.png",
+            "type": "image/png",
+            "sizes": "300x300",
+            "purpose": "any"
+        }
+    ],
+    "theme_color": "#9d8435",
+    "background_color": "#fff",
+    "display": "standalone"
+}

@@ -1,0 +1,455 @@
+
+    .section-medico-hero .card-medico-foto{}
+    .section-medico-hero .box{    background: linear-gradient(180deg, rgba(112, 82, 121, 0.63) 0%, rgba(101, 72, 112, 0.72) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);}
+    /* =========================================
+   DEPOIMENTOS HOME
+   ========================================= */
+.bg-avaliacoes-icon {
+    position: absolute; bottom: 0; right: 0; max-width: 320px;
+    z-index: 0; pointer-events: none; opacity: 0.9;
+}
+
+
+/* Design do Card Branco (Padrão) */
+.card-depoimento {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
+    
+    /* Reduz levemente os cards que não estão em destaque e aplica opacidade */
+    transform: scale(0.9);
+    opacity: 0.6;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease, opacity 0.4s ease;
+}
+
+/* O Destaque do Card Central (Aplicado pelo JS) */
+.card-depoimento.card-destacado {
+    transform: scale(1.05); /* Cresce sutilmente sem encavalar nos outros */
+    opacity: 1; /* Fica 100% visível */
+    box-shadow: 0 20px 40px rgba(115, 85, 176, 0.15);
+    border: 1px solid rgba(115, 85, 176, 0.1);
+    z-index: 2;
+}
+
+/* Textos Internos */
+.nome-paciente { font-size: 1.15rem; font-family: var(--font-family-secondary);}
+.data-depoimento {  font-size: 0.7rem; font-family: var(--font-family-primary); }
+.texto-depoimento {  font-size: 0.95rem; line-height: 1.5; font-family: var(--font-family-primary); }
+.texto-depoimento p { margin-bottom: 0; }
+
+/* Limitação de Texto e Botão Leia Mais */
+.texto-wrapper { display: flex; flex-direction: column; }
+.clamped-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.clamped-text.expanded {
+    display: block; -webkit-line-clamp: unset; overflow: visible;
+}
+
+.btn-leia-mais {
+    background: transparent; border: none; color: var(--color-primary);
+    font-weight: 600; font-size: 0.85rem; padding: 4px 0 0 0; margin-top: 5px;
+    text-align: left; cursor: pointer; display: inline-block;
+}
+.btn-leia-mais:hover { text-decoration: underline; color: var(--color-secondary); }
+
+/* Correção das Setas do Slider */
+#depoimentos-home .nav-btn-custom { background: transparent; border: none; width: 45px; height: 45px; }
+#depoimentos-home .nav-btn-custom svg path { fill: var(--color-primary); transition: fill 0.2s ease; }
+#depoimentos-home .nav-btn-custom:hover svg path { fill: var(--color-secondary); }
+#secao-canal-youtube .nav-btn-custom:hover svg path,
+.section-diferenciais .nav-btn-custom:hover svg path,
+.section-carrossel-relacionadas .nav-btn-custom:hover svg path{fill:transparent!important}
+@media (max-width: 768px) {
+    .bg-avaliacoes-icon { max-width: 200px; opacity: 0.4; }
+    
+    /* Garante que o card central no mobile fique alinhado sem vazar a tela */
+    .card-depoimento.card-destacado { transform: scale(1); }
+    .card-depoimento { transform: scale(0.95); padding: 1.5rem; }
+}
+/* CONTROLES MOBILE DAS UNIDADES */
+
+.unidades-mobile-controls {
+    width: calc(100% - 32px);
+    max-width: none;
+    margin: 1rem auto 0;
+}
+
+.unidades-pagination {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+}
+
+.unidades-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #d7ccfa;
+    cursor: pointer;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+.unidades-dot.active {
+    background: var(--color-secondary);
+}
+
+.unidades-navigation {
+    gap: 4px;
+}
+
+.unidades-nav-btn {
+    appearance: none;
+
+    width: 28px;
+    height: 28px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--color-primary);
+
+    cursor: pointer;
+}
+/* Setas Laterais (Desktop) */
+.btn-overlay-blog-left, .btn-overlay-blog-right {
+    position: absolute; 
+    top: 50%; transform: translateY(-50%); 
+    z-index: 10;
+}
+.btn-overlay-blog-left { left: -50px; }
+.btn-overlay-blog-right { right: -50px; }
+
+@media (max-width: 1400px) {
+    .btn-overlay-blog-left { left: -15px; }
+    .btn-overlay-blog-right { right: -15px; }
+}
+
+@media (max-width: 768px) {
+    .titulo-secao-blog { font-size: 1.8rem; }
+}
+/* Botões das Abas (Desktop) */
+.btn-prog-tab {
+    background-color: #ffffff;
+    color: #7558a8 !important;
+    border: 1.5px solid #d3c4e3 !important;
+    border-radius: 50px !important;
+    padding: 10px 28px !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-prog-tab:hover {
+    border-color: #6c52a1 !important;
+    color: #6c52a1 !important;
+}
+
+.btn-prog-tab.active {
+    background-color: #6c52a1 !important;
+    color: #ffffff !important;
+    border-color: #6c52a1 !important;
+    box-shadow: 0 4px 12px rgba(108, 82, 161, 0.25);
+}
+
+/* Botão Saiba Mais */
+.btn-saiba-mais-prog {
+    background-color: #6c52a1;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-saiba-mais-prog:hover {
+    background-color: #553c8b;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Setas Mobile */
+.btn-nav-mobile {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Paginação Dots Mobile */
+.prog-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #d3c4e3;
+    display: inline-block;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.prog-dot.active {
+    background-color: #6c52a1;
+    transform: scale(1.2);
+}
+
+/* Hover e Efeito na Thumbnail */
+.yt-thumb-wrapper {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.yt-thumb-wrapper:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(106, 68, 110, 0.2) !important;
+}
+
+.yt-play-overlay {
+    transition: transform 0.2s ease;
+}
+
+.yt-thumb-wrapper:hover .yt-play-overlay {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Setas da Playlist */
+.yt-arrow {
+    background-color: #ffffff;
+    border: 1px solid #e3d3e5;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    z-index: 5;
+    transition: all 0.2s ease;
+}
+
+.yt-arrow:hover {
+    background-color: #6a446e;
+}
+
+.yt-arrow:hover svg {
+    stroke: #ffffff;
+}
+
+.yt-arrow.prev { left: -15px; }
+.yt-arrow.next { right: -15px; }
+
+@media (max-width: 768px) {
+    .yt-arrow.prev { left: 5px; }
+    .yt-arrow.next { right: 5px; }
+}
+
+/* Bolinhas de Paginação (Dots) */
+.yt-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #d3c4e3;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.yt-dot.active {
+    background-color: #6a446e;
+    transform: scale(1.25);
+}
+/* O Card Principal */
+.card-relacionada-item {
+    width: 18.9%;
+   border: 1px solid #f0f0f0;
+    box-shadow: 0px 0px 20px 0px rgb(0 0 0 / 23%);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden; /* Importante para a foto não vazar as bordas arredondadas */
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+}
+.card-relacionada-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* === Layout 1: Quando tem ÍCONE === */
+.card-relacionada-icon-top {
+    padding: 30px 20px 10px 20px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    min-height: 140px;
+}
+.icon-relacionada-bg {
+    width: 90px; 
+    height: 90px; 
+    background-color: #f7f3fa; /* Círculo lilás bem claro do fundo */
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+.icon-relacionada-img {
+    width: 70px; 
+    height: 70px; 
+    object-fit: contain; 
+    position: relative; 
+    z-index: 2;
+}
+
+/* === Layout 2: Quando tem FOTO (Imagem Destacada) === */
+.card-relacionada-photo-top {
+    width: 100%;
+    height: 140px;
+    position: relative;
+}
+.thumb-relacionada-img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    /* Sem border-radius aqui porque o overflow:hidden do card já cuida disso */
+}
+.nav-btn-custom:hover svg path{fill:transparent!Important}
+/* === Corpo do Card (Texto e Botão) === */
+.card-relacionada-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.card-relacionada-title{text-align:center;line-height:1}
+.card-relacionada-title a{
+    font-size: 0.95rem !important; 
+    color: #555555;
+    text-decoration:none;
+    font-weight: 400; 
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* Alinha o botão sempre no canto direito inferior */
+.card-relacionada-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+.btn-arrow-circle-custom {
+    width: 30px; 
+    height: 30px; 
+    background:linear-gradient(90deg, #5865CC 0%, #7355B0 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.btn-arrow-circle-custom:hover {
+    background-color: #604bc4;
+    color: #fff;
+}
+/* =========================================
+   SESSÃO DIFERENCIAIS
+   ========================================= */
+
+/* Tamanho base do item no slider */
+.card-diferencial-wrap {
+    width:23.5%;
+    padding-top: 45px; 
+}
+
+/* Corpo principal do card */
+.card-diferencial {
+    position: relative;
+    background: linear-gradient(90deg, #5865CC 0%, #7355B0 100%);
+    border-radius: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(105, 117, 221, 0.15); /* Sombra suave */
+}
+
+/* O pulo do gato: Ícone Redondo */
+.card-diferencial__icon {
+    position: absolute;
+    /* Metade exata da altura (90px/2). Sobe metade para fora do card */
+    top: -45px; 
+    left: 50%;
+    transform: translateX(-50%);
+    
+    /* Dimensões totais da bolinha */
+    width: 90px;
+    height: 90px;
+    
+    /* A borda grossa com a MESMA cor do fundo da section cria o efeito de recorte */
+    border: 8px solid #FAF6FB;
+    border-radius: 50%;
+    
+    /* O degradê interno do ícone */
+    background: linear-gradient(90deg, #5865CC 0%, #7355B0 100%);
+    
+    /* Centraliza a imagem lá dentro */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ajuste da imagem interna (sua webp) */
+.card-diferencial__icon img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+/* Área de Texto */
+.card-diferencial__body {
+    /* Padding-top generoso para compensar o buraco do ícone acima do texto */
+    padding: 45px 25px 35px 25px; 
+    text-align: center;
+    color: #ffffff;
+}
+
+.card-diferencial__body p {
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+/* Esconde a barra de rolagem nativa (estética limpa para sliders) */
+.custom-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.custom-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 767px) {
+    .card-diferencial-wrap {
+        width: 280px; /* Um pouco menor para caber melhor na tela do celular */
+    }
+}

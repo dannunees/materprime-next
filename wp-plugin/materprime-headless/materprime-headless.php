@@ -1,0 +1,25 @@
+<?php
+/**
+ * Plugin Name: Mater Prime Headless
+ * Description: Expõe o conteúdo do WordPress (posts, páginas, ACF, Redux, menus, Yoast) para o front-end Next.js e dispara a revalidação das páginas quando algo é salvo.
+ * Version:     1.0.0
+ * Author:      Mater Prime
+ * Requires PHP: 8.0
+ *
+ * O tema "WSI Template Novo 2026" continua ATIVO no WordPress: ele registra CPTs, campos ACF,
+ * opções do Redux, filtros de schema do Yoast e os endpoints usados pelo n8n.
+ * Este plugin apenas lê esses dados e os entrega em JSON para o Next.js renderizar.
+ */
+
+if (!defined('ABSPATH')) exit;
+
+define('MPH_DIR', plugin_dir_path(__FILE__));
+
+require_once MPH_DIR . 'includes/settings.php';
+require_once MPH_DIR . 'includes/normalize.php';
+require_once MPH_DIR . 'includes/context.php';
+require_once MPH_DIR . 'includes/blocks.php';
+require_once MPH_DIR . 'includes/templates.php';
+require_once MPH_DIR . 'includes/blocks-pages.php';
+require_once MPH_DIR . 'includes/rest.php';
+require_once MPH_DIR . 'includes/revalidate.php';

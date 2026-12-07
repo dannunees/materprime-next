@@ -1,0 +1,8 @@
+
+#page-sitemap h2 {font-size: 1.6rem;margin-bottom: 1rem;border-bottom: 2px solid #ddd;padding-bottom: 0.5rem;}
+#page-sitemap ul li{margin-bottom: 0.5rem;}
+#page-sitemap ul li::marker{color: #7c8fc9;}
+#page-sitemap a {color: #7c8fc9;}
+#page-sitemap a:hover {color: var(--color-secondary);text-decoration: underline;}
+#page-sitemap ul ul {margin-top: 0.5rem;}
+hr {border: none;border-top: 1px solid #ccc;margin: 3rem 0;}

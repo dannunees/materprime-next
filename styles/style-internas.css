@@ -1,0 +1,808 @@
+
+/* Página Internas */
+h2,h3{margin-top:1.5rem!important;font-weight:500!important}
+#cta-home h2,#calculadora-home h2,#calculadora-home p{color:#fff;margin-bottom:1.5rem}
+#cta-home .container-lg{background-size:cover;background-position:center;background-repeat:no-repeat;border-radius:25px}
+#calculadora-home .container-lg{background-size:cover;background-position:center;background-repeat:no-repeat;border-radius:25px;padding:50px}
+@media (max-width:768px) {
+    #banner-home h1, #banner-home p, .btn_custom,#cta-home h2,#calculadora-home h2{text-align:center}
+    #cta-home .container-lg{background-image:url(https://materprime.com.br/wp-content/uploads/2026/01/bg-cta-mobile.webp);padding:50px 20px}
+    #calculadora-home .container-lg{background-image:url(https://materprime.com.br/wp-content/uploads/2026/01/bg-cta-calculadora-mobile.webp);padding:50px 20px}
+}
+@media (min-width:769px) {
+    #cta-home .container-lg{background-image:url(https://materprime.com.br/wp-content/uploads/2026/01/bg-cta.webp);padding:50px}
+    #calculadora-home .container-lg{background-image:url(https://materprime.com.br/wp-content/uploads/2026/01/bg-cta-calculadora.webp);padding:50px}
+}
+#materiais .items-ebooks{background-color:var(--color-primary);color:#fff;padding:20px;border-radius:10px;margin-bottom:1rem;text-align:center}
+#materiais .items-ebooks h3{
+    color:#fff;font-weight:400!important;margin:0!important;font-size:1rem;
+}
+/* =========================================
+   METADADOS DO POST (Autor, Data, Tempo)
+   ========================================= */
+.entry-meta-icon-bg {
+    width: 24px; 
+    height: 24px; 
+    background: linear-gradient(90deg, #5865CC 0%, #7355B0 100%);
+}
+.entry-meta-text {
+    color: #555555; 
+    font-size: 0.95rem;
+}
+.entry-meta-link {
+    color: #9b6492;
+}
+
+#conteudo-post .card-relacionada-item{
+  width: 32.3%;   
+}
+/* O Card Principal */
+.card-relacionada-item {
+    width: 18.9%;
+   border: 1px solid #f0f0f0;
+    box-shadow: 0px 0px 20px 0px rgb(0 0 0 / 23%);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden; /* Importante para a foto não vazar as bordas arredondadas */
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+}
+.card-relacionada-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* === Layout 1: Quando tem ÍCONE === */
+.card-relacionada-icon-top {
+    padding: 30px 20px 10px 20px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    min-height: 140px;
+}
+.icon-relacionada-bg {
+    width: 90px; 
+    height: 90px; 
+    background-color: #f7f3fa; /* Círculo lilás bem claro do fundo */
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+.icon-relacionada-img {
+    width: 70px; 
+    height: 70px; 
+    object-fit: contain; 
+    position: relative; 
+    z-index: 2;
+}
+
+/* === Layout 2: Quando tem FOTO (Imagem Destacada) === */
+.card-relacionada-photo-top {
+    width: 100%;
+    height: 140px;
+    position: relative;
+}
+.thumb-relacionada-img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    /* Sem border-radius aqui porque o overflow:hidden do card já cuida disso */
+}
+.nav-btn-custom:hover svg path{fill:transparent!Important}
+/* === Corpo do Card (Texto e Botão) === */
+.card-relacionada-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.card-relacionada-title{text-align:center;line-height:1}
+.card-relacionada-title a{
+    font-size: 0.95rem !important; 
+    color: #555555;
+    text-decoration:none;
+    font-weight: 400; 
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* Alinha o botão sempre no canto direito inferior */
+.card-relacionada-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+.btn-arrow-circle-custom {
+    width: 30px; 
+    height: 30px; 
+    background:linear-gradient(90deg, #5865CC 0%, #7355B0 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.btn-arrow-circle-custom:hover {
+    background-color: #604bc4;
+    color: #fff;
+}
+ /* 	CTA SEO */
+    
+    #cta_paginas_internas_1 .bg_cta-internas{background-image:url('https://i0.wp.com/materprime.com.br/wp-content/uploads/2023/11/Mob-1-1.jpg');}
+	#cta_paginas_internas_2 .bg_cta-internas{background-image:url('https://i0.wp.com/materprime.com.br/wp-content/uploads/2023/11/Mob-2-2.jpg');}
+
+	.cta-internas .bg_cta-internas{text-align: center;background-repeat:no-repeat;background-size:cover;background-position:top center;padding: 1.5rem 1rem 20rem;;border-radius:10px}
+	.cta-internas .texto-cta{font-size:22px;color:var(--color-secondary);font-weight:900;
+    font-family: var(--font-family-secondary);
+    text-align: left;
+    line-height: 1.2;}
+    @media (min-width: 768px) {
+        .cta-internas .bg_cta-internas{padding:2rem 30rem 0rem 2rem;background-position:center right;}
+        #cta_paginas_internas_1 .bg_cta-internas{background-image:url('https://i0.wp.com/materprime.com.br/wp-content/uploads/2023/11/Desk-01.jpg');}
+	    #cta_paginas_internas_2 .bg_cta-internas{background-image:url('https://i0.wp.com/materprime.com.br/wp-content/uploads/2023/11/Desk-02.jpg');}
+    }
+    @media (max-width: 768px){
+        .cta-internas .bg_cta-internas{width:95%}
+        .cta-internas .bg_cta-internas p{text-align:center!important}
+    }
+    .unidades-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #d7ccfa;
+    cursor: pointer;
+    transition: background-color .2s ease, transform .2s ease;
+}
+.unidades-dot.active {
+    background: #9B79EB;
+}
+#ebook_internas img{margin:0 auto;display:block}
+.entry-content a:not(.botao-saiba-mais a,.botao-secondary a, a.bt-post){color:var(--color-secondary);text-decoration: underline;}
+	.entry-content h2,.entry-content h3,.h3-home{margin-top:30px;margin-bottom:5px}
+	
+	.conteudo-interno .entry-thumbnail img{border-radius: 25px;}
+	.conteudo-interno .entry-content img:not(.img-ebook){margin:1rem auto;display: block;border-radius: 25px;}
+    .conteudo-interno .entry-content .rll-youtube-player img{margin: auto;}
+	.conteudo-interno .entry-content p:has( > a.bt-post){text-align: center;margin: 2rem 0;}
+	.sidebar-custom-wrapper{
+    position: sticky;
+    top: 170px;
+    z-index: 999;
+}
+/* Alinha o texto e o ícone centralizados */
+#botao-cta-interno,
+.bt-post {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Espaçamento entre o texto e a seta */
+}
+
+/* Cria a seta SVG no pseudo-elemento ::after */
+#botao-cta-interno::after,
+.bt-post::after {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background-color: currentColor; /* Herda a cor do texto do botão automaticamente */
+    
+    /* SVG codificado como Máscara CSS */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E");
+    
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    
+    transition: transform 0.2s ease-in-out;
+}
+
+/* Efeito opcional: move a seta levemente para a diagonal ao passar o mouse */
+#botao-cta-interno:hover::after,
+.bt-post:hover::after {
+    transform: translate(2px, -2px);
+}
+#botao-cta-interno,
+.bt-post {
+    display: flex;            /* Modificado de inline-flex para flex */
+    align-items: center;      /* Centraliza texto e seta verticalmente */
+    justify-content: center;  /* Centraliza texto e seta horizontalmente */
+    gap: 8px;
+    
+    /* Centraliza o próprio botão no contêiner da página */
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+.banner-unidade {
+    position: relative;
+    width: 100%;
+    min-height: 380px;
+    overflow: hidden;
+}
+
+/* Imagem de Fundo */
+.banner-unidade__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.banner-unidade__bg img {
+    object-fit: cover;
+    object-position: center right; /* Mantém as pessoas visíveis na direita no desktop */
+}
+
+/* Título */
+.banner-unidade__title {
+    line-height: 1.3;
+    color: var(--color-primary);font-weight: 500;
+}
+
+/* Breadcrumbs */
+.banner-unidade__breadcrumb,
+.banner-unidade__breadcrumb a,
+.banner-unidade__breadcrumb span {
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.banner-unidade__breadcrumb a:hover {
+    text-decoration: underline;
+    opacity: 1;
+}
+
+/* AJUSTES MOBILE (Baseado no seu layout aprovado) */
+@media (max-width: 767px) {
+    .banner-unidade {
+        min-height: auto;
+        padding-top: 30px;
+        padding-bottom: 0;
+        text-align: center;
+    }
+
+    .banner-unidade__bg {
+        position: relative;
+        height: 350px; /* Altura ajustada para dar destaque à foto */
+        margin-top: 10px; /* Espaço sutil entre o texto e a foto */
+        width: 100%; /* Força a ocupar a largura inteira da tela */
+    }
+
+    .banner-unidade__bg img {
+        object-position: center top;
+        width: 100%;
+    }
+
+    /* Formatação do título para ficar idêntico ao layout 1 */
+    .banner-unidade__title {
+        font-size: 2rem !important;
+        font-weight: 700 !important;
+        margin-bottom: 5px !important;
+        padding: 0 15px;
+    }
+    
+    /* Espaçamento extra abaixo do breadcrumb */
+    .banner-unidade__breadcrumb {
+        margin-bottom: 10px;
+    }
+}
+
+.banner-unidade #breadcrumbs,.banner-unidade #breadcrumbs span,.banner-unidade #breadcrumbs a{color:var(--color-primary)!important}
+.banner-unidade #breadcrumbs .breadcrumb_last{font-weight:600}
+/* =========================================
+   CARD DO BLOG (Listagem)
+   ========================================= */
+.card-blog-list {
+    border-radius: 6px; /* Borda bem leve, quase reta */
+    background-color: #ffffff;
+    overflow: hidden;
+    border: 1px solid #f2f2f2 !important;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-blog-list:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+    transform: translateY(-3px);
+}
+.blog-list-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.blog-list-img-placeholder {
+    width: 100%;
+    height: 200px;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+}
+.blog-list-meta {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #9b6492; /* Magenta da marca */
+}
+.blog-list-title {    font-weight: 700 !important;
+    margin-top: 0 !important;
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1;
+}
+.blog-list-title a {
+    color: #333333 !important;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.blog-list-title a:hover {
+}
+.blog-list-excerpt {
+    font-size: 0.9rem;
+    color: #666666;
+    line-height: 1.5;
+    text-align: left;
+}
+.blog-list-excerpt p {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   PAGINAÇÃO (Estilo Melhorado)
+   ========================================= */
+.pagination, 
+.page-numbers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 3rem 0 1rem;
+}
+.page-numbers .page-numbers, /* Padrão nativo do WordPress */
+.pagination li a, 
+.pagination li span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #f7f3fa;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border: none;
+}
+.page-numbers .page-numbers:hover,
+.pagination li a:hover {
+    background-color: #d1c7e0;
+    color: var(--color-primary);
+}
+/* Estado Ativo (Página Atual) */
+.page-numbers .current,
+.pagination li.active span, 
+.pagination li.active a {
+    background-color: #6A57D9;
+    color: #ffffff;
+}
+/* =========================================
+   PAGINAÇÃO (Estilo Bolinhas)
+   ========================================= */
+.pagination-area {
+    margin: 3rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+.pagination-area ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pagination-area li {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilo padrão dos números e setas */
+.pagination-area li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #f7f3fa; /* Fundo lilás claro */
+    color: var(--color-primary); /* Texto roxo escuro */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hover (Quando passa o mouse) */
+.pagination-area li a:hover {
+    background-color: #d1c7e0;
+    color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* Página Ativa Atual */
+.pagination-area li.active a {
+    background-color: #6A57D9; /* Roxo Vibrante do Layout */
+    color: #ffffff;
+    pointer-events: none; /* Desativa clique na página atual */
+}
+
+/* Três pontinhos (...) quando há muitas páginas */
+.pagination-area li.dots {
+    color: #9b6492;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 0 5px;
+}
+/* =========================================
+   PÁGINA MATERIAIS GRATUITOS (Cards e Sliders)
+   ========================================= */
+.secao-materiais {
+    border-bottom: 1px solid #f2f2f2;
+}
+
+/* Título das Seções com Ícone */
+.titulo-secao-materiais {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    font-size: 2.2rem;
+    font-weight: 500;
+    margin-bottom: 3rem;
+}
+.titulo-secao-materiais img {
+    width: 45px;
+    height: auto;
+}
+
+/* --- CARD E-BOOK --- */
+.card-ebook {
+    width: 320px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #f9f9f9;
+}
+.card-ebook-img-wrapper {
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+.card-ebook-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.card-ebook-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    color: #9C8DE6;
+}
+
+/* --- CARD PODCAST / WEBINAR --- */
+.card-media {
+    width: 300px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    padding: 2rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #f9f9f9;
+    position: relative;
+}
+.card-media-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #9C8DE6;
+}
+.card-media-img-wrapper {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.card-media-bg-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 160px;
+    height: 160px;
+    background-color: #9C8DE6;
+    border-radius: 50%;
+    z-index: 1;
+}
+.card-media-img-wrapper img {
+    position: relative;
+    z-index: 2;
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* --- CARD YOUTUBE --- */
+.card-youtube {
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+}
+.card-youtube-thumb {
+    width: 100%;
+    height: 195px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.card-youtube-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.card-youtube-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6C2B7A;
+    transition: transform 0.3s ease;
+}
+.card-youtube:hover .card-youtube-play {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: #ffffff;
+}
+.card-youtube-title {
+text-align: center;
+    background: linear-gradient(90deg, #5865CC 0%, #7355B0 100%);
+    color: #fff !important;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-family: var(--font-family-primary);
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    margin: 10px 0;
+}
+
+/* Botões Padronizados dos Materiais */
+.btn-material {
+    background-color: #6A57D9;
+    color: #ffffff !important;
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+.btn-material:hover {
+    background-color: #604bc4;
+}
+/* =========================================
+   CARROSSEL YOUTUBE (Destaque Central)
+   ========================================= */
+.youtube-slider-track {
+    scroll-snap-type: x mandatory;
+    scroll-padding: 50%; /* Ajuda a centralizar o item no scroll */
+}
+
+/* O wrapper base sem largura fixa */
+.card-youtube-wrapper {
+    scroll-snap-align: center; /* Trava sempre no centro da tela */
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform: scale(0.85);
+    opacity: 0.6;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto; /* Garante que os cards não encolham bizarramente */
+}
+
+/* =========================================
+   MOBILE (Até 767px) - 1 ITEM POR VEZ
+   ========================================= */
+@media (max-width: 767px) {
+    .card-youtube-wrapper {
+        /* 85vw ocupa quase a tela toda, deixando uma 'pontinha' do próximo
+           vídeo aparecer para o usuário saber que dá para rolar pro lado.
+           Se quiser que ocupe 100% exato, mude para: width: 100%; */
+        width: 85vw; 
+    }
+    .page .section-carrossel-relacionadas{display:none}
+}
+
+/* =========================================
+   DESKTOP (Acima de 768px) - 3 ITENS
+   ========================================= */
+@media (min-width: 768px) {
+    .card-youtube-wrapper {
+        /* 100% dividido por 3 = 33.333%.
+           Descontamos 12px para compensar a margem do "gap-2" do Bootstrap */
+        width: calc(33.333% - 12px); 
+    }
+}
+
+/* Quando o JS detectar que ele está no centro, ele ativa esta classe */
+.card-youtube-wrapper.is-center {
+    transform: scale(1.05);
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Capa do vídeo */
+.card-youtube-thumb {
+    width: 100%;
+    height: 220px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    display: block;
+    cursor: pointer;
+}
+.card-youtube-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Ícone de Play */
+.card-youtube-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 65px;
+    height: 65px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6C2B7A;
+    transition: transform 0.3s ease;
+}
+.card-youtube-thumb:hover .card-youtube-play {
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.card-youtube-title {
+    font-size: 1.05rem;
+    color: #6C2B7A !important;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 15px;
+    line-height: 1.3;
+    background: transparent; /* Remove o fundo roxo gradiente */
+    padding: 0 10px; 
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Limita o título a 2 linhas (evita quebrar o alinhamento do carrossel) */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-decoration: none;
+    border: none;
+}
+/* Filtros de Categoria */
+.btn-filtro-esp {
+    background: transparent;
+    border: 1px solid #D0D0D0;
+    color: #666;
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    white-space: nowrap;
+}
+.btn-filtro-esp:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+.btn-filtro-esp.active {
+    background: #5865CC; /* Azul/Lilás */
+    border-color: #5865CC;
+    color: #fff;
+}
+/* =========================================
+   ABAS (TABS) DAS CATEGORIAS
+   ========================================= */
+.nav-tabs-materiais {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border: none;
+    margin-bottom: 3rem;
+    padding: 0;
+}
+.nav-tabs-materiais .nav-item {
+    list-style: none;
+}
+.nav-tabs-materiais .nav-link {
+    background-color: #ffffff;
+    color: #5E4AB8;
+    border: 1px solid #9C8DE6;
+    border-radius: 50px;
+    padding: 8px 24px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+}
+.nav-tabs-materiais .nav-link:hover {
+    background-color: #f7f3fa;
+}
+.nav-tabs-materiais .nav-link.active {
+    background-color: #6A57D9;
+    color: #ffffff;
+    border-color: #6A57D9;
+}

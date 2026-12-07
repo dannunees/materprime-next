@@ -1,0 +1,724 @@
+
+/* =========================================
+   HEADER MATER PRESERVA (ESTRUTURA ÚNICA)
+   ========================================= */
+.header-mater-preserva {
+    position: fixed; /* Mudou de absolute para fixed */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    background: transparent;
+    transition: background-color 0.3s ease; /* Transição suave */
+}
+
+/* Base Comum das Redes */
+.social-mp-list { display: flex; gap: 10px; }
+.social-mp-btn {
+    width: 36px; height: 36px; border-radius: 50%; background-color: #7A5CC9; color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; transition: transform 0.2s, background 0.3s;
+}
+.social-mp-btn:hover { background-color: var(--color-primary); color: #fff; transform: translateY(-2px); }
+
+/* Base Comum da Busca */
+.search-mp-box { position: relative; max-width: 250px; width: 100%; }
+.search-mp-box input {
+    background: transparent !important; border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 50px !important; color: #fff !important;
+    padding: 8px 40px 8px 20px !important; width: 100%; font-size: 14px; box-shadow: none !important;
+}
+.search-mp-box input::placeholder { color: rgba(255, 255, 255, 0.8) !important; }
+.search-mp-box button {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    background: transparent; border: none; padding: 0; color: #fff;
+}
+
+/* =========================================
+   ESTADO SCROLL (
+   ========================================= */
+.header-mater-preserva.scrolled,
+.header-mp-mobile.scrolled {
+    background-color: #962973; /* Fundo Verde do layout */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15); /* Leve sombra para destacar */
+}
+
+/* Afina o header desktop ao rolar para não ocupar muita tela */
+.header-mater-preserva.scrolled .header-mp-top,
+.header-mater-preserva.scrolled .header-mp-nav {
+    padding: 10px 0; 
+    transition: padding 0.3s ease;
+}
+
+/* =========================================
+   DESKTOP VIEW (>= 992px)
+   ========================================= */
+@media (min-width: 992px) {
+    .header-mp-top {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 20px 0;
+    }
+    .header-mp-logo { justify-self: center; }
+    .header-mp-search { justify-self: end; }
+    .header-mp-mobile-controls { display: none !important; } /* Esconde o botão hamburger */
+    
+    /* Menu Pills */
+    .header-mp-nav { padding: 20px 0; display: block; }
+    .header-mp-nav ul.menu { display: flex; justify-content: space-between; gap: 15px; list-style: none; margin: 0; padding: 0; }
+    .header-mp-nav ul.menu > li > a {
+        display: inline-block; padding: 8px 26px !important; border-radius: 50px !important;
+        border: 1px solid #ffffff; color: #ffffff !important; text-decoration: none;
+        font-family: var(--font-family-secondary); font-size: 15px; font-weight: 500;
+        transition: all 0.3s ease; background: transparent;
+    }
+    .header-mp-nav ul.menu > li:hover > a, .header-mp-nav ul.menu > li.current-menu-item > a {
+        background-color: #7A5CC9 !important; border-color: #7A5CC9 !important; color: #ffffff !important;
+    }
+    .header-mp-nav ul.menu > li > a::before, .header-mp-nav ul.menu > li > a::after { display: none !important; }
+}
+
+/* =========================================
+   MOBILE VIEW (< 992px) - Offcanvas
+   ========================================= */
+@media (max-width: 991px) {
+    .header-mp-mobile {
+        position: fixed; /* Mudou de absolute para fixed */
+        top: 0; left: 0; width: 100%;
+        z-index: 999; padding: 10px 15px;
+        transition: background-color 0.3s ease;
+    }
+    .header-mp-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+    }
+    .header-mp-logo img { max-height: 45px !important; }
+    
+    /* Elementos que vão para dentro do menu offcanvas no mobile */
+    .header-mp-social, .header-mp-search { display: none; }
+    
+    /* Área Offcanvas */
+    .header-mp-nav {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+        background-color: var(--color-primary); z-index: 99999;
+        transform: translateX(100%); 
+        visibility: hidden; /* Esconde o menu totalmente quando fechado */
+        transition: transform 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        overflow-y: auto; padding: 20px;
+    }
+    .header-mp-nav.menu-open { 
+        transform: translateX(0); 
+        visibility: visible; 
+    }
+    
+    /* Blinda o SVG para não roubar o clique do botão */
+    .btn-hamburger svg, .btn-close-menu svg {
+        pointer-events: none;
+    }
+    
+    .mobile-menu-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    
+    /* Menu estilo Mobile */
+    .header-mp-nav ul.menu { list-style: none; padding: 0; margin: 0; }
+    .header-mp-nav ul.menu li { border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 12px; }
+    .header-mp-nav ul.menu li a {
+        color: #fff !important; font-size: 16px; font-weight: 500;
+        text-decoration: none; display: block; padding: 10px 0; background: transparent !important;
+    }
+    
+    /* Realoca Busca e Sociais dentro do menu aberto */
+    .header-mp-nav .mobile-addons { display: block; margin-top: 30px; }
+    .header-mp-nav .search-mp-box { max-width: 100%; margin-bottom: 20px; }
+}
+@media (min-width: 992px) {
+    .mobile-menu-header, .mobile-addons { display: none !important; }
+}
+    /* =========================================
+   SINGLE REGIÃO - HERO
+   ========================================= */
+.hero-regiao {
+    min-height: 100vh;
+    padding-top: 80px; /* Compensa o header fixo se houver */
+    overflow: hidden;
+}
+.hero-regiao__bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+}
+.hero-regiao__graphic {
+    position: absolute;
+    top: 50%; left: -5%;
+    transform: translateY(-50%);
+    z-index: 2;
+    height: 90%;
+    opacity: 0.6;
+    pointer-events: none;
+}
+.hero-regiao__title {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+.hero-regiao__desc {
+    color: #f1f1f1;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   ESTILO DESKTOP (Formulário Glassmorphism)
+   ========================================= */
+@media (min-width: 992px) {
+    .hero-regiao__overlay {
+        position: absolute; top: 0; left: 0; width: 60%; height: 100%;
+        background: linear-gradient(90deg, rgba(82,29,97,0.95) 0%, rgba(82,29,97,0.8) 50%, transparent 100%);
+        z-index: 1;
+    }
+    
+    .hero-regiao__form-box {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 30px;
+        color: #fff;
+    }
+    
+    .hr-form-title { color: #ffffff; font-size: 1.2rem; font-weight: 700; }
+    
+    /* Inputs Transparentes */
+    .hr-input {
+        background: transparent !important;
+        border: 1px solid rgba(255, 255, 255, 0.4) !important;
+        color: #fff !important;
+        border-radius: 8px!important;
+        padding: 12px 15px!important;
+    }
+    .hr-input::placeholder { color: rgba(255, 255, 255, 0.7)!important; }
+    .hr-input:focus { border-color: #fff !important; box-shadow: none!important; }
+    
+    .hr-privacy { font-size: 0.75rem; color: #fff; }
+    .hr-privacy a { color: #fff; text-decoration: underline; }
+    
+    /* Botão Branco */
+    .hr-btn-submit {
+        background-color: #ffffff;
+        color: #90276D;
+        border-radius: 30px;
+        padding: 12px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+    .hr-btn-submit:hover { background-color: #f0f0f0; }
+}
+
+/* =========================================
+   ESTILO MOBILE (Formulário Branco/Roxo)
+   ========================================= */
+@media (max-width: 991px) {
+    .hero-regiao { text-align: center; min-height: auto; padding-bottom: 0; }
+    
+    .hero-regiao__overlay {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(82,29,97,0.7); /* Overlay roxo em toda a imagem no mobile */
+        z-index: 1;
+    }
+    
+    .hero-regiao__title { font-size: 2rem; }
+    
+    /* Box Branco */
+    .hero-regiao__form-box {
+        background: #ffffff;
+        border-radius: 20px 20px 0 0; /* Arredonda só em cima se colar no fundo */
+        padding: 30px 20px;
+        margin-top: 30px;
+        box-shadow: 0 -10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .hr-form-title { color: #90276D; font-size: 1.1rem; font-weight: 700; line-height: 1.4; }
+    
+    /* Inputs Brancos com borda cinza/roxa */
+    .hr-input {
+        background: #fff !important;
+        border: 1px solid #d3c4e3 !important;
+        color: #484848 !important;
+        border-radius: 8px;
+        padding: 12px 15px;
+    }
+    .hr-input::placeholder { color: #888; }
+    .hr-input:focus { border-color: #90276D !important; }
+    
+    .hr-privacy { font-size: 0.75rem; color: #484848; justify-content: center; }
+    .hr-privacy a { color: #1565c0; font-weight: 600; text-decoration: none; }
+    
+    /* Botão Roxo */
+    .hr-btn-submit {
+        background-color: #90276D;
+        color: #ffffff;
+        border-radius: 30px;
+        padding: 14px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+    .hr-btn-submit:hover { background-color: #7a1d5a; color: #fff; }
+}
+
+/* Ajuste Geral do Radio Button */
+.hr-privacy input[type="radio"] {
+    accent-color: #2093e4;
+    width: 16px; height: 16px;
+    margin-top: -2px;
+}
+/* =========================================
+   SEÇÃO: COMO FUNCIONA (IMAGENS ABSOLUTAS)
+   ========================================= */
+
+.fiv-image-grid .col {
+    position: relative;
+    padding: 0;
+}
+
+/* Container que segura a imagem e guia o position absolute do texto */
+.fiv-image-wrapper {
+    position: relative;
+    text-align: center;
+    margin: 0 auto;
+    max-width: 290px;
+    /* Evita que um texto longo vaze para fora da imagem base */
+    overflow: hidden; 
+}
+
+/* O texto overlay */
+.fiv-text-overlay {
+    position: absolute;
+    top: 75%;
+    left: 5%;
+    right: 5%;
+    transform: translateY(-50%);
+    text-align: center;
+    color: #ffffff;
+}
+
+.fiv-text-overlay p {
+    font-size: 0.85rem;
+    line-height: 1.3;
+    margin-bottom: 0;
+}
+
+/* Ícone de Mais (+) */
+.fiv-plus-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #ffffff;
+    border-radius: 50%;
+    color: #ffffff;
+    margin-top: 8px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+.fiv-plus-link:hover {
+    background-color: #ffffff;
+    color: #90276D;
+}
+
+/* =========================================
+   DESKTOP (Zigue-Zague das Imagens)
+   ========================================= */
+@media (min-width: 992px) {
+    .fiv-image-grid .col {
+        /* Puxa as colunas para perto uma da outra para os pontilhados da imagem grudarem */
+        
+    }
+    
+    /* Rebaixa as caixas pares para formar o zig-zag */
+    .fiv-box-2, .fiv-box-4 {
+        margin-top: 140px; 
+    }
+}
+
+/* =========================================
+   MOBILE (Empilhamento Fluido)
+   ========================================= */
+@media (max-width: 991px) {
+    .fiv-image-wrapper {
+        max-width: 330px;
+    }
+    
+    /* No mobile, as imagens empilham. 
+       A margem negativa puxa a caixa de baixo para grudar no pontilhado de cima */
+    .fiv-box-2, .fiv-box-3, .fiv-box-4, .fiv-box-5 {
+        margin-top: -40px; 
+    }
+    
+    /* Aumenta a legibilidade do texto no celular */
+    .fiv-text-overlay {
+        top: 70%;
+        left: 10%;
+        right: 10%;
+    }
+    .fiv-text-overlay p {
+        font-size: 0.95rem;
+    }
+}
+/* =========================================
+   TEXTOS GERAIS
+   ========================================= */
+.texto-padrao p {
+    color: #484848;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   SEÇÃO: CONSULTA ONLINE (CARDS)
+   ========================================= */
+.consulta-track {
+    scroll-snap-type: x mandatory;
+}
+.consulta-card-wrap {
+    scroll-snap-align: center;
+    width: 250px; /* Largura do card no Mobile */
+}
+.consulta-card {
+}
+.consulta-card:hover {
+    transform: translateY(-5px);
+    border-color: #90276D;
+}
+.consulta-card__img {
+    border-radius: 12px; /* Arredonda só a imagem internamente */
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+}
+.consulta-card__txt {
+    text-align: center;
+    color: #90276D;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 15px 10px 5px;
+    line-height: 1.2;
+    margin-top: -65px;
+}
+
+/* 
+  O Pulo do Gato: 
+  No Desktop, desligamos o scroll-snap e transformamos o slider 
+  em um Flex Grid nativo de 5 colunas 
+*/
+@media (min-width: 992px) {
+    .consulta-track {
+        flex-wrap: wrap !important;
+        justify-content: center;
+        overflow: visible !important;
+        scroll-snap-type: none;
+    }
+    .consulta-card-wrap {
+        /* Divide espaço para 5 cards descontando o gap-4 do Bootstrap */
+        width: calc(20% - 1.2rem); 
+    }
+}
+
+/* =========================================
+   SEÇÃO: MEDICAÇÕES (CAIXAS E ÍCONES)
+   ========================================= */
+.med-box {
+    position: relative;
+    background: #ffffff;
+    border: 1.5px solid #9D93EA; /* Borda roxa secundária */
+    border-radius: 16px;
+    padding: 25px 30px;
+    transition: 0.3s;
+}
+.med-box:hover {
+    box-shadow: 0 10px 25px rgba(157, 147, 234, 0.15);
+}
+.med-box__icon {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+.med-box__icon img {
+    object-fit: contain;
+}
+
+/* Comportamento Desktop: Ícone vazando para a Esquerda */
+@media (min-width: 992px) {
+    .med-box {
+        margin-left: 30px; /* Dá espaço para o ícone não grudar no texto vizinho */
+        padding-left: 45px;
+    }
+    .med-box__icon {
+        top: 50%;
+        left: -50px;
+        transform: translateY(-50%);
+    }
+}
+
+/* Comportamento Mobile: Ícone vazando para o Topo-Direito */
+@media (max-width: 991px) {
+    .med-box {
+        padding-top: 40px; /* Dá espaço dentro da caixa pro ícone */
+        margin-top: 30px; /* Dá espaço fora da caixa pro ícone não invadir a caixa de cima */
+    }
+    .med-box__icon {
+        top: -30px;
+        right: 20px;
+    }
+}
+/* CONTROLES MOBILE DAS UNIDADES */
+
+.unidades-mobile-controls {
+    width: calc(100% - 32px);
+    max-width: none;
+    margin: 1rem auto 0;
+}
+
+.unidades-pagination {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+}
+
+.unidades-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #d7ccfa;
+    cursor: pointer;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+.unidades-dot.active {
+    background: #9B79EB;
+}
+
+.unidades-navigation {
+    gap: 4px;
+}
+
+.unidades-nav-btn {
+    appearance: none;
+
+    width: 28px;
+    height: 28px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--color-primary);
+
+    cursor: pointer;
+}
+/* Setas Laterais (Desktop) */
+.btn-overlay-blog-left, .btn-overlay-blog-right {
+    position: absolute; 
+    top: 50%; transform: translateY(-50%); 
+    z-index: 10;
+}
+.btn-overlay-blog-left { left: -50px; }
+.btn-overlay-blog-right { right: -50px; }
+
+@media (max-width: 1400px) {
+    .btn-overlay-blog-left { left: -15px; }
+    .btn-overlay-blog-right { right: -15px; }
+}
+
+/* Design do Card Branco (Padrão) */
+.card-depoimento {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
+    
+    /* Reduz levemente os cards que não estão em destaque e aplica opacidade */
+    transform: scale(0.9);
+    opacity: 0.6;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease, opacity 0.4s ease;
+}
+
+/* O Destaque do Card Central (Aplicado pelo JS) */
+.card-depoimento.card-destacado {
+    transform: scale(1.05); /* Cresce sutilmente sem encavalar nos outros */
+    opacity: 1; /* Fica 100% visível */
+    box-shadow: 0 20px 40px rgba(115, 85, 176, 0.15);
+    border: 1px solid rgba(115, 85, 176, 0.1);
+    z-index: 2;
+}
+
+/* Textos Internos */
+.nome-paciente { font-size: 1.15rem; font-family: var(--font-family-secondary); font-weight: 600; }
+.data-depoimento {  font-size: 0.8rem; font-family: var(--font-family-primary); }
+.texto-depoimento {  font-size: 0.95rem; line-height: 1.5; font-family: var(--font-family-primary); }
+.texto-depoimento p { margin-bottom: 0; }
+
+/* Limitação de Texto e Botão Leia Mais */
+.texto-wrapper { display: flex; flex-direction: column; }
+.clamped-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.clamped-text.expanded {
+    display: block; -webkit-line-clamp: unset; overflow: visible;
+}
+
+.btn-leia-mais {
+    background: transparent; border: none; color: var(--color-primary);
+    font-weight: 600; font-size: 0.85rem; padding: 4px 0 0 0; margin-top: 5px;
+    text-align: left; cursor: pointer; display: inline-block;
+}
+.btn-leia-mais:hover { text-decoration: underline; color: var(--color-secondary); }
+
+/* Correção das Setas do Slider */
+#depoimentos-home .nav-btn-custom { background: transparent; border: none; width: 45px; height: 45px; }
+#depoimentos-home .nav-btn-custom svg path { fill: var(--color-primary); transition: fill 0.2s ease; }
+#depoimentos-home .nav-btn-custom:hover svg path { fill: var(--color-secondary); }
+
+@media (max-width: 768px) {
+    .bg-avaliacoes-icon { max-width: 200px; opacity: 0.4; }
+    
+    /* Garante que o card central no mobile fique alinhado sem vazar a tela */
+    .card-depoimento.card-destacado { transform: scale(1); }
+    .card-depoimento { transform: scale(0.95); padding: 1.5rem; }
+}
+/* =========================================
+   SEÇÃO: AGENDAMENTO (BOX ROXO)
+   ========================================= */
+
+/* Caixa principal com cor de fundo e a textura em imagem */
+.agendamento-box {
+    background-image: url('https://materprime.com.br/wp-content/uploads/2026/08/bg-agendamento.webp');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 30px;
+}
+
+/* Área de Texto */
+.agendamento-texto p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #fcfcfc; /* Branco levemente suave para leitura prolongada */
+    margin-bottom: 20px;
+}
+
+/* Container da Imagem do Slider */
+.agendamento-img-wrap {
+    height: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: rgba(0,0,0,0.1); /* Fallback de carregamento */
+}
+
+/* =========================================
+   BOLINHAS BRANCAS DO SLIDER (JS)
+   ========================================= */
+/* Como seu JS injeta botões com a classe .unidades-dot, nós estilizamos elas localmente */
+.agendamento-dots .unidades-dot {
+    background-color: rgba(255, 255, 255, 0.4) !important;
+    width: 10px;
+    height: 10px;
+    border: none;
+    border-radius: 50%;
+    transition: 0.3s;
+    padding: 0;
+}
+.agendamento-dots .unidades-dot.active {
+    background-color: #ffffff !important;
+    transform: scale(1.2);
+}
+
+/* =========================================
+   RESPONSIVIDADE (MOBILE)
+   ========================================= */
+@media (max-width: 991px) {
+    .agendamento-img-wrap {
+        height: 280px; /* Reduz altura da imagem no celular */
+    }
+    .agendamento-box {
+        border-radius: 20px;
+        padding: 30px 20px !important;
+    }
+    .agendamento-texto p {
+        font-size: 1rem;
+    }
+}
+/* =========================================
+   SEÇÃO: VÍDEO OTIMIZADO
+   ========================================= */
+.video-wrapper {
+    aspect-ratio: 16/9; /* Garante a proporção do YouTube sem usar altura fixa */
+    background-color: #000;
+}
+.play-button svg {
+    transition: transform 0.3s ease;
+}
+.video-wrapper:hover .play-button svg {
+    transform: scale(1.1); /* Efeito de pulso no play ao passar o mouse */
+}
+
+/* =========================================
+   SEÇÃO: CTA FOOTER
+   ========================================= */
+#cta-footer {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+}
+
+/* Transição do Gradiente Overlay */
+@media (min-width: 992px) {
+    /* No desktop, escurece a metade esquerda onde está o texto */
+    .cta-overlay {
+    }
+}
+
+@media (max-width: 991px) {
+    #cta-footer {
+        min-height: auto;
+        padding-top: 80px; 
+        padding-bottom: 350px !important; /* Espaço para mostrar a recepção vazia embaixo (baseado na sua imagem cta-mobile) */
+        align-items: flex-start;
+    }
+    
+    /* No mobile, escurece apenas o topo onde fica o texto */
+    .cta-overlay {
+    }
+    
+    .cta-seta-topo {
+        transform: translateY(-1px); /* Previne linha branca acidental no mobile */
+    }
+}

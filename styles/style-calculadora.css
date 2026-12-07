@@ -1,0 +1,186 @@
+	
+	#resultado_calculadora table.calendario{position:relative}
+	#resultado_calculadora table.calendario:before{content:" ";position:absolute;top:0;left:0;width:100%;height:100%;opacity:.3;background:url("https://i0.wp.com/materprime.com.br/favicon.png");background-position:center;background-repeat:no-repeat}
+	#resultado_calculadora td.calendar-day-head{font-weight:bold;text-align:center;color:#a094e2;border:1px solid;padding:1rem 0;font-size:18px;text-transform:uppercase;}
+	#resultado_calculadora td.calendar-day-np{background-color:#cceaf2;border:1px solid #a094e2;padding:15px;}
+	#resultado_calculadora td.calendar-day-np:last-child:before{content:" ";position:absolute;top:0;left:0;width:100%;height:100%;opacity:1;background-image:url("https://i0.wp.com/materprime.com.br/wp-content/uploads/2023/02/Calendario-1.png");background-position:98% bottom;background-repeat:no-repeat}
+	#resultado_calculadora td.calendar-day{font-size:11px;position:relative}
+	#resultado_calculadora div.day-number{color:#a094e2;font-weight:bold;text-align:center;padding:1rem 0;font-size:18px;text-transform:uppercase}      
+	#resultado_calculadora td{width:120px;padding:5px;border:1px solid #999}
+	#resultado_calculadora .fertilizacao, #resultado_calculadora .fertilizacao-final{background: url("https://i0.wp.com/materprime.com.br/wp-content/uploads/2023/02/Periodo-Fertil-1.png") #ec9eb4eb 5px center / 30px no-repeat;}	
+	#resultado_calculadora .ovulacao {background: url("https://i0.wp.com/materprime.com.br/wp-content/uploads/2023/02/Ovulacao-1.png") #9e1c7a 5px center /40px no-repeat;}
+	#resultado_calculadora .dia-d{background: url("https://i0.wp.com/materprime.com.br/wp-content/uploads/2023/02/Menstruacao-1.png") 5px 20px / 20px no-repeat;}
+	#resultado_calculadora .fertilizacao .day-number,
+	#resultado_calculadora .ovulacao .day-number,
+	#resultado_calculadora .fertilizacao-final .day-number{color: #fff}
+
+	@media screen and (min-width:769px) {
+        .form-horizontal .col-sm-3 {width: 20%}
+    }	
+	@media screen and (max-width:768px){
+		#form-calculadora .box_formulario{padding: 2rem 1rem;}
+		#form-calculadora .box_formulario .box-conteudo *{text-align: center;}
+		#form-calculadora .box_formulario form .row > div{padding: 0;}
+	}.sidebar-custom-wrapper{
+    position: sticky;
+    top: 170px;
+    z-index: 999;
+}
+/* Estilos do Novo Card da Calculadora */
+.card-calculadora {
+    display: flex;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    overflow: hidden;
+    margin-bottom: 3rem;
+    border: 1px solid #f2f2f2;
+    min-height: 520px;
+}
+
+.calc-sidebar {
+    width: 35%;
+    min-height: 480px;
+    background-color: #FAFAFC;
+    background-image: url('https://materprime.com.br/wp-content/uploads/2026/08/bg-avaliacoes.webp');
+    background-position: bottom right;
+    background-repeat: no-repeat;
+    padding: 50px 40px;background-size: 70%;
+}
+
+.calc-sidebar h1, .calc-sidebar h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.calc-sidebar p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.calc-form-area {
+    width: 65%;
+    padding: 50px 40px;
+}
+
+.form-grid-calc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box label {
+    font-size: 0.85rem;
+    color: #666!important;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper svg {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    flex-shrink: 0;
+    color: #6A57D9; /* Roxo dos ícones */
+}
+
+.input-wrapper input, 
+.input-wrapper select {
+    width: 100%;
+    padding: 14px 15px 14px 45px;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #444;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+}
+
+.input-wrapper input:focus, 
+.input-wrapper select:focus {
+    border-color: #6A57D9;
+}
+
+/* Seta do select */
+.select-wrapper::after {
+    content: "▼";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.termo-box {
+    grid-column: span 2;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.termo-box input[type="radio"] {
+    margin-top: 4px;
+    accent-color: #9b6492;
+    width: 18px;
+    height: 18px;
+}
+
+.termo-box label {
+    font-size: 0.85rem;
+    color: #666!important;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.btn-calcular {
+    grid-column: span 2;
+    background:linear-gradient(90deg, #5865CC 0%, #7355B0 100%);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-calcular:hover {
+    background: #604bc4;
+}
+
+.sub-texto {
+    font-size: 0.7rem;
+    color: #6b6b6b;
+    margin-top: 5px;
+}
+
+@media (max-width: 991.98px) {
+    .card-calculadora { min-height: 800px; }
+    .calc-sidebar { width: 100%; min-height: 200px; padding: 30px 20px; background-size: 30%; }
+    .calc-form-area { width: 100%; min-height: 580px; padding: 30px 20px; }
+    .form-grid-calc { grid-template-columns: 1fr; }
+    .termo-box, .btn-calcular { grid-column: span 1; }
+}

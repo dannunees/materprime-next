@@ -1,0 +1,96 @@
+
+
+/* =========================================
+   CSS ESPECÍFICO - IMPRENSA
+   ========================================= */
+.page-imprensa { background-color: #ffffff; padding-bottom: 80px; }
+
+/* 1. Carrossel Destaques */
+.imp-destaques { padding: 60px 0; position: relative; }
+.imp-slider-wrapper { position: relative; width: 100%; }
+.imp-track {
+    display: flex; gap: 20px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    -ms-overflow-style: none; scrollbar-width: none;
+    padding: 10px 5px 30px;
+}
+.imp-track::-webkit-scrollbar { display: none; }
+
+.imp-card {
+    flex: 0 0 85%; max-width: 300px; scroll-snap-align: start;
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    display: flex; flex-direction: column; overflow: hidden;
+    text-decoration: none; transition: transform 0.3s ease;
+}
+.imp-card:hover { transform: translateY(-5px); }
+.imp-card__img { width: 100%; height: 180px; object-fit: cover; }
+.imp-card__body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+.imp-card__meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: #7A5CC9; font-weight: 600; margin-bottom: 10px; }
+.imp-card__title { color: #484848; font-size: 1rem; font-weight: 600; line-height: 1.4; margin-bottom: 20px; }
+.imp-card__arrow { margin-top: auto; align-self: flex-end; width: 30px; height: 30px; background: #5865CC; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; }
+
+.imp-nav-btn {
+    position: absolute; top: 40%; transform: translateY(-50%); z-index: 10;
+    background: transparent; border: none; padding: 0; color: #962973; cursor: pointer;
+}
+.imp-nav-btn--prev { left: -40px; }
+.imp-nav-btn--next { right: -40px; }
+
+/* 2. Coluna Dr. Rodrigo */
+.imp-coluna { background-color: #f7f8f9; border-radius: 20px; padding: 40px; margin-bottom: 60px; display: flex; align-items: center; gap: 40px; }
+.imp-coluna__img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.imp-coluna__content { flex-grow: 1; }
+.imp-coluna__title { color: #962973; font-size: 1.5rem; font-weight: 700; margin-bottom: 15px; }
+.imp-coluna__text { color: #484848; font-size: 1rem; margin-bottom: 25px; }
+.btn-roxo { background-color: #5865CC; color: #fff !important; font-size: 0.9rem; font-weight: 600; padding: 12px 25px; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: 0.3s; border: none; }
+.btn-roxo:hover { background-color: #962973; }
+
+/* 3. Filtros e Lista */
+.imp-grid { display: grid; grid-template-columns: 250px 1fr; gap: 50px; align-items: start; }
+.imp-sidebar__title { color: #962973; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+/* Rádios Customizados */
+.imp-filter-group { margin-bottom: 30px; }
+.imp-filter-label { display: block; position: relative; padding-left: 25px; margin-bottom: 12px; cursor: pointer; font-size: 0.95rem; color: #484848; }
+.imp-filter-label input { position: absolute; opacity: 0; cursor: pointer; }
+.imp-checkmark { position: absolute; top: 2px; left: 0; height: 16px; width: 16px; border-radius: 50%; border: 1px solid #c3c3c3; background-color: #fff; }
+.imp-filter-label:hover input ~ .imp-checkmark { background-color: #f0f0f0; }
+.imp-filter-label input:checked ~ .imp-checkmark { border-color: #962973; border-width: 4px; }
+
+/* Select Customizado */
+.imp-select { width: 100%; padding: 10px 15px; border: 1px solid #e0e0e0; border-radius: 8px; color: #484848; font-size: 0.95rem; outline: none; background: #fff; cursor: pointer; }
+.imp-select:focus { border-color: #962973; }
+
+/* Lista de Matérias */
+.imp-list-box { background: #fdfdfc; border: 1px solid #f0f0f0; border-radius: 20px; padding: 40px; }
+.imp-list__header { color: #962973; font-size: 1.3rem; font-weight: 700; margin-bottom: 30px; display: flex; align-items: center; gap: 10px; }
+.imp-item { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid #f0f0f0; text-decoration: none; transition: background 0.2s; }
+.imp-item:hover { background-color: rgba(105, 117, 221, 0.03); }
+.imp-item:last-child { border-bottom: none; }
+.imp-item__left { display: flex; flex-direction: column; gap: 5px; flex-grow: 1; padding-right: 20px; }
+.imp-item__veiculo { color: #b670a9; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; }
+.imp-item__title { color: #766C66; font-size: 1rem; font-weight: 500; }
+.imp-item__right { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+.imp-item__date { color: #a0a0a0; font-size: 0.85rem; }
+.imp-item__icon svg { color: #484848; transition: color 0.3s; }
+.imp-item:hover .imp-item__icon svg { color: #962973; transform: translateX(3px); }
+
+/* Vazio */
+.imp-empty { display: none; text-align: center; padding: 40px 0; color: #a0a0a0; font-size: 1.1rem; }
+
+@media (max-width: 991px) {
+    .imp-nav-btn--prev { left: 0px; }
+    .imp-nav-btn--next { right: 0px; }
+    .imp-nav-btn { background: rgba(255,255,255,0.8); border-radius: 50%; width: 40px; height: 40px; }
+    .imp-coluna { flex-direction: column; text-align: center; gap: 25px; padding: 30px 20px; }
+    .imp-grid { grid-template-columns: 1fr; gap: 30px; }
+    .imp-list-box { padding: 25px 15px; }
+    .imp-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .imp-item__right { align-self: flex-end; }
+}
+.sidebar-custom-wrapper{
+    position: sticky;
+    top: 170px;
+    z-index: 999;
+}
