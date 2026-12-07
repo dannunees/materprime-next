@@ -37,7 +37,10 @@ async function wpFetch(endpoint: string, tags: string[] = ["wp"]): Promise<unkno
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 MaterPrimeNext/1.0",
   };
   if (process.env.WP_API_KEY) headers["X-MPH-Key"] = process.env.WP_API_KEY;
+  // POST: o servidor do WordPress (LiteSpeed) guarda respostas GET da REST API mesmo com "no-cache",
+  // e entregaria conteúdo antigo. O cache das páginas fica no Next (ISR), limpo pela revalidação.
   const res = await fetch(`${WP_URL}/wp-json${endpoint}`, {
+    method: "POST",
     headers,
     next: { revalidate: REVALIDATE_SECONDS, tags },
   });
@@ -55,8 +58,7 @@ export function normalizePath(slug?: string[]): string {
 
 /** Dados completos de uma rota (deduplicado entre generateMetadata e a página). */
 export const getRoute = cache(async (path: string, search?: string, paged?: string): Promise<RouteData> => {
-  // "v": muda a chave de cache de proxies/plugins de cache do servidor do WordPress (ex.: LiteSpeed)
-  const qs = new URLSearchParams({ path, v: "3" });
+  const qs = new URLSearchParams({ path });
   if (search) qs.set("s", search);
   if (paged) qs.set("paged", paged);
   return (await wpFetch(`/materprime/v1/route?${qs.toString()}`)) as RouteData;

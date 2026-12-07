@@ -2,8 +2,9 @@
 if (!defined('ABSPATH')) exit;
 
 add_action('rest_api_init', function () {
+    // GET e POST: o Next.js usa POST porque o LiteSpeed (servidor) guarda respostas GET da REST API
     register_rest_route('materprime/v1', '/route', array(
-        'methods'             => 'GET',
+        'methods'             => 'GET, POST',
         'callback'            => 'mph_rest_route',
         'permission_callback' => 'mph_rest_auth',
         'args'                => array(
@@ -11,7 +12,7 @@ add_action('rest_api_init', function () {
         ),
     ));
     register_rest_route('materprime/v1', '/paths', array(
-        'methods'             => 'GET',
+        'methods'             => 'GET, POST',
         'callback'            => 'mph_rest_paths',
         'permission_callback' => 'mph_rest_auth',
     ));
