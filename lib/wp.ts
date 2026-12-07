@@ -31,7 +31,12 @@ function rewriteUrls(json: string): string {
 }
 
 async function wpFetch(endpoint: string, tags: string[] = ["wp"]): Promise<unknown> {
-  const headers: Record<string, string> = { Accept: "application/json" };
+  // User-Agent de navegador: plugins como o Cookie Notice escondem o aviso de cookies para "robôs"
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    "User-Agent":
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 MaterPrimeNext/1.0",
+  };
   if (process.env.WP_API_KEY) headers["X-MPH-Key"] = process.env.WP_API_KEY;
   const res = await fetch(`${WP_URL}/wp-json${endpoint}`, {
     headers,

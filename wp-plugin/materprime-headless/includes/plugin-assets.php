@@ -77,6 +77,11 @@ function mph_plugin_assets() {
     $out = array('head' => '', 'footer' => '');
     if (!apply_filters('mph_capture_plugin_assets', true)) return $out;
     $level = ob_get_level();
+    // Alguns plugins (ex.: Cookie Notice) não imprimem nada para robôs; o Next pede como navegador
+    $ua_backup = $_SERVER['HTTP_USER_AGENT'] ?? null;
+    if (!$ua_backup || preg_match('~bot|crawl|spider|node|undici|curl|wget|python|axios|fetch~i', $ua_backup)) {
+        $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+    }
     try {
         if (!did_action('wp')) {
             global $wp;
@@ -93,5 +98,6 @@ function mph_plugin_assets() {
     } catch (\Throwable $e) {
         while (ob_get_level() > $level) ob_end_clean();
     }
+    if ($ua_backup === null) unset($_SERVER['HTTP_USER_AGENT']); else $_SERVER['HTTP_USER_AGENT'] = $ua_backup;
     return $out;
 }
