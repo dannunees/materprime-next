@@ -83,4 +83,7 @@ export type RouteData = {
   blocks: Dict;
   seo: { head: string; json: Dict | null };
   head_extras: string;
+  /** Trechos de outros plugins (Cookie Notice, CleanTalk...) impressos no wp_head / wp_footer */
+  plugin_head?: string;
+  plugin_footer?: string;
 };

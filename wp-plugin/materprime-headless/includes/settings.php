@@ -72,6 +72,7 @@ add_action('template_redirect', function () {
     if (!mph_setting('redirect_front') || !mph_frontend_url()) return;
     if (is_admin() || wp_doing_ajax() || wp_doing_cron() || (defined('REST_REQUEST') && REST_REQUEST)) return;
     if (is_user_logged_in() && isset($_GET['preview'])) return;
+    if (!empty($_SERVER['HTTP_X_MPH_PROBE'])) return; // verificação de redirecionamentos feita pelo próprio plugin
     $uri = $_SERVER['REQUEST_URI'] ?? '/';
     if (preg_match('~(sitemap|robots\.txt|wp-login|wp-cron|xmlrpc)~i', $uri)) return;
     wp_redirect(mph_frontend_url() . $uri, 301);

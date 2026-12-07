@@ -201,7 +201,7 @@ export function pageLinktreeRafael(ctx: Ctx): Raw {
       extras.push(html`<a href="${u}" ${modal ? raw('data-bs-toggle="modal" data-bs-target="#modal_whatsapp"') : raw('target="_blank" rel="noopener"')} class="linktree-pill-btn">${t}</a>`);
     }
   }
-  return html`?>
+  return html`
 <style type="text/css" data-no-optimize="1">
 @media (max-width: 768px) {
     .linktree-avatar-wrapper {

@@ -33,9 +33,16 @@ function mph_rest_route(WP_REST_Request $request) {
         if ($v !== null && $v !== '') $params[$k] = sanitize_text_field(wp_unslash($v));
     }
 
+    // Regras de redirecionamento cadastradas (Yoast Premium, Redirection...) valem mesmo
+    // quando a página ainda existe, igual ao WordPress
+    $rule = mph_find_rule_redirect($path);
+    if ($rule && untrailingslashit(wp_parse_url($rule, PHP_URL_PATH) ?: '') !== untrailingslashit($path)) {
+        return new WP_REST_Response(array('status' => 301, 'redirect' => $rule), 200);
+    }
+
     $status = mph_setup_request($path, $params);
 
-    // Redirecionamentos (slug antigo) para 404
+    // Slug antigo / palpite do WordPress para 404
     if ($status === 404) {
         $redirect = mph_find_redirect($path);
         if ($redirect) {
@@ -102,16 +109,104 @@ function mph_rest_route(WP_REST_Request $request) {
     // Depois de renderizar conteúdo e blocos (shortcodes podem gerar schema de vídeo)
     $payload['seo'] = mph_seo();
     $payload['head_extras'] = mph_head_extras();
+    $assets = mph_plugin_assets();
+    $payload['plugin_head'] = $assets['head'];
+    $payload['plugin_footer'] = $assets['footer'];
 
     $response = new WP_REST_Response($payload, 200);
     $response->header('Cache-Control', 'no-store');
     return $response;
 }
 
-function mph_find_redirect($path) {
+function mph_find_rule_redirect($path) {
     $custom = apply_filters('mph_redirect', null, $path);
     if ($custom) return $custom;
     global $wpdb;
+
+    $variants = array_unique(array($path, untrailingslashit($path), trailingslashit($path), ltrim(untrailingslashit($path), '/')));
+
+    // 1) Yoast SEO Premium (Redirecionamentos)
+    foreach (array('wpseo-premium-redirects-base', 'wpseo-premium-redirects-export-plain') as $opt) {
+        $list = get_option($opt);
+        if (!is_array($list)) continue;
+        foreach ($list as $key => $r) {
+            $origin = is_array($r) && isset($r['origin']) ? $r['origin'] : (is_string($key) ? $key : '');
+            $target = is_array($r) ? ($r['url'] ?? '') : '';
+            $type   = is_array($r) ? (int) ($r['type'] ?? 301) : 301;
+            $format = is_array($r) ? ($r['format'] ?? 'plain') : 'plain';
+            if ($format !== 'plain' || !$origin || !$target || in_array($type, array(410, 451), true)) continue;
+            $o = '/' . trim($origin, '/');
+            if (untrailingslashit('/' . ltrim($path, '/')) === $o || ($o === '/' && $path === '/')) {
+                return mph_absolute_url($target);
+            }
+        }
+    }
+
+    // 2) Plugin Redirection
+    $table = $wpdb->prefix . 'redirection_items';
+    if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) === $table) {
+        $in = implode(',', array_fill(0, count($variants), '%s'));
+        $row = $wpdb->get_row($wpdb->prepare(
+            "SELECT action_data FROM {$table} WHERE status = 'enabled' AND regex = 0 AND action_type = 'url'
+             AND url IN ($in) ORDER BY position ASC LIMIT 1",
+            ...array_map(function ($v) { return '/' . ltrim($v, '/'); }, $variants)
+        ));
+        if ($row && $row->action_data) {
+            $data = maybe_unserialize($row->action_data);
+            $target = is_array($data) ? ($data['url'] ?? '') : $data;
+            if (is_string($target) && $target !== '') return mph_absolute_url($target);
+        }
+    }
+
+    // 3) Simple 301 Redirects
+    $simple = get_option('301_redirects');
+    if (is_array($simple)) {
+        foreach ($simple as $from => $to) {
+            if ($to && untrailingslashit('/' . ltrim((string) $from, '/')) === untrailingslashit('/' . ltrim($path, '/'))) {
+                return mph_absolute_url($to);
+            }
+        }
+    }
+
+    // 4) Qualquer outro redirecionamento do site (outros plugins, regras do servidor):
+    //    pergunta ao próprio WordPress com uma requisição HEAD sem seguir o redirecionamento.
+    if (apply_filters('mph_probe_redirects', true, $path)) {
+        $probe = mph_probe_redirect($path);
+        if ($probe) return $probe;
+    }
+    return null;
+}
+
+function mph_probe_redirect($path) {
+    $url = home_url($path);
+    $res = wp_remote_head($url, array(
+        'redirection' => 0,
+        'timeout'     => 4,
+        'sslverify'   => false,
+        'headers'     => array('X-MPH-Probe' => '1'),
+        'user-agent'  => 'MaterPrimeHeadless/1.1 (+redirect probe)',
+    ));
+    if (is_wp_error($res)) return null;
+    $code = (int) wp_remote_retrieve_response_code($res);
+    if (!in_array($code, array(301, 302, 307, 308), true)) return null;
+    $loc = wp_remote_retrieve_header($res, 'location');
+    if (is_array($loc)) $loc = end($loc);
+    if (!$loc) return null;
+    $abs = mph_absolute_url($loc);
+    // Só redirecionamentos para outra página do mesmo site, ou para fora dele (ignora http->https e barra final)
+    $home_host = wp_parse_url(home_url(), PHP_URL_HOST);
+    $to_host   = wp_parse_url($abs, PHP_URL_HOST);
+    $to_path   = untrailingslashit(wp_parse_url($abs, PHP_URL_PATH) ?: '/');
+    if ($to_host === $home_host && $to_path === untrailingslashit($path ?: '/')) return null;
+    // Ignora o redirecionamento do próprio plugin para o Next.js
+    $front = mph_frontend_url();
+    if ($front && strpos($abs, $front) === 0) return null;
+    return $abs;
+}
+
+function mph_find_redirect($path) {
+    global $wpdb;
+    // Slug antigo (_wp_old_slug), como wp_old_slug_redirect()
     $slug = basename(untrailingslashit($path));
     if (!$slug) return null;
     $id = (int) $wpdb->get_var($wpdb->prepare(
@@ -119,7 +214,24 @@ function mph_find_redirect($path) {
          WHERE m.meta_key = '_wp_old_slug' AND m.meta_value = %s AND p.post_status = 'publish' LIMIT 1",
         $slug
     ));
-    return $id ? get_permalink($id) : null;
+    if ($id) return get_permalink($id);
+
+    // Palpite do próprio WordPress para URLs 404 (redirect_guess_404_permalink)
+    if (function_exists('redirect_guess_404_permalink') && apply_filters('do_redirect_guess_404_permalink', true)) {
+        global $wp_query;
+        $prev = $wp_query;
+        $wp_query = new WP_Query(array('name' => $slug, 'post_type' => 'any', 'posts_per_page' => 1));
+        $wp_query->query_vars['name'] = $slug;
+        $guess = redirect_guess_404_permalink();
+        $wp_query = $prev;
+        if ($guess) return $guess;
+    }
+    return null;
+}
+
+function mph_absolute_url($target) {
+    if (preg_match('#^https?://#i', $target)) return $target;
+    return home_url('/' . ltrim($target, '/'));
 }
 
 function mph_rest_paths() {

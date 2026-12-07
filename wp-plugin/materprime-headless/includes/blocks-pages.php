@@ -509,10 +509,18 @@ mph_register_template_blocks('page-materiais-gratuitos.php', function ($pid) {
 
 /* ---------- page-agendar-primeira-consulta.php ---------- */
 mph_register_template_blocks('page-agendar-primeira-consulta.php', function ($pid) {
-    // No tema a variável $seoengine não está no escopo deste template, então o ID do Google fica vazio.
+    // Mesma regra do template: unidade pelo slug (sp / nordeste / sorocaba), padrão unidade 1
+    global $seoengine;
+    $opt  = !empty($seoengine) ? $seoengine : (class_exists('RDTheme') ? RDTheme::$options : array());
+    $slug = (string) get_post_field('post_name', $pid);
+    $u_id = '1';
+    if (strpos($slug, 'sp') !== false) $u_id = '1';
+    elseif (strpos($slug, 'nordeste') !== false) $u_id = '2';
+    elseif (strpos($slug, 'sorocaba') !== false) $u_id = '3';
+    $gnm = !empty($opt['google_place_id_clinica_' . $u_id]) ? $opt['google_place_id_clinica_' . $u_id] : '';
     return array(
         'depoimentos_home' => mph_acf_value('depoimentos_home', mph_home_id()),
-        'reviews'          => mph_block_reviews_only(''),
+        'reviews'          => mph_block_reviews_only($gnm),
         'unidades_home'    => mph_acf_value('unidades_home', mph_home_id()),
         'cta2'             => mph_block_cta2(),
     );

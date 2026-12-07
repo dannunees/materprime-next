@@ -12,7 +12,8 @@ const nextConfig: NextConfig = {
     if (!WP_URL) return [];
     return [
       // Painel e login continuam no WordPress (subdomínio do CMS)
-      { source: "/wp-admin/:path*", destination: `${WP_URL}/wp-admin/:path*`, permanent: false },
+      // admin-ajax.php é repassado (proxy.ts) para os formulários e plugins funcionarem via POST
+      { source: "/wp-admin/:path((?!admin-ajax\\.php).*)", destination: `${WP_URL}/wp-admin/:path`, permanent: false },
       { source: "/wp-login.php", destination: `${WP_URL}/wp-login.php`, permanent: false },
     ];
   },

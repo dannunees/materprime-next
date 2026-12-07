@@ -92,6 +92,7 @@ ${pCss ? `<style type="text/css" id="mp-${pageCssKey(template)}">${pCss}</style>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png">
 ${extras}
+${data.plugin_head || ""}
 </head>
 <body class="${esc(data.body_class || "non-stick")}">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -99,6 +100,7 @@ ${html}
 <script>window.MaterPrimeIntlConfig = ${JSON.stringify({ eager: eagerPhone })};</script>
 <script src="/assets/js/bootstrap.min.js" defer></script>
 <script src="/assets/js/site.min.js" defer></script>
+${data.plugin_footer || ""}
 </body>
 </html>`;
 }
