@@ -60,6 +60,13 @@ function minifyHtml(html: string): string {
   return html.replace(/>\s+/g, "> ").replace(/\s+</g, " <");
 }
 
+/**
+ * Aviso de cookies (plugin Cookie Notice): aparece já na primeira pintura, sem esperar o JS do plugin
+ * e sem a animação de entrada (que deixava a tela mudando no fim do carregamento e piorava o Speed Index).
+ * O JS do plugin continua cuidando do clique em "Aceito" e da animação de saída.
+ */
+const COOKIE_NOTICE_EARLY = `<style>#cookie-notice.mp-early.cookie-notice-visible.cn-animated{-webkit-animation:none!important;animation:none!important}</style><script>(function(){var n=document.getElementById("cookie-notice");if(!n||/(^|; )cookie_notice_accepted=/.test(document.cookie))return;n.classList.remove("cookie-notice-hidden");n.classList.add("cookie-notice-visible","mp-early")})();</script>`;
+
 /** Documento HTML completo: o equivalente a header.php + template + footer.php do tema. */
 export function renderDocument(data: RouteData): string {
   return minifyHtml(buildDocument(data));
@@ -88,7 +95,8 @@ ${yoast}
 <style type="text/css" id="mp-theme-css">${themeCss(data.options || {})}</style>
 ${pCss ? `<style type="text/css" id="mp-${pageCssKey(template)}">${pCss}</style>` : ""}
 <style id="mp-critical-bs">${CRITICAL_BOOTSTRAP}</style>
-<link rel="stylesheet" id="bootstrap-css-css" href="/assets/css/bootstrap.purged.min.css" media="all">
+<link rel="preload" id="bootstrap-css-css" href="/assets/css/bootstrap.purged.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/bootstrap.purged.min.css"></noscript>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png">
 ${extras}
@@ -101,6 +109,7 @@ ${html}
 <script src="/assets/js/bootstrap.min.js" defer></script>
 <script src="/assets/js/site.min.js" defer></script>
 ${data.plugin_footer || ""}
+${COOKIE_NOTICE_EARLY}
 </body>
 </html>`;
 }

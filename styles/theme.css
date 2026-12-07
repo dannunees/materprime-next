@@ -1308,6 +1308,7 @@ button.unidades-dot, button.prog-dot, button.mp-dot, button.prog-dot-mobile {
     border: 7px solid transparent !important;
     background-clip: padding-box !important;
     box-sizing: content-box !important;
+    width: 10px !important; height: 10px !important; flex-shrink: 0 !important; /* 10 + 2x7 = 24px */
 }
 
 /* LCP: carrosséis com scroll-snap + scroll-behavior:smooth faziam o navegador executar uma rolagem

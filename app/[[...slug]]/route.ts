@@ -1,6 +1,7 @@
 import { getRoute, getAllPaths, SITE_URL } from "@/lib/wp";
 import { routeFromSlug } from "@/lib/route-params";
 import { renderDocument } from "@/lib/document";
+import { inlinePluginStyles } from "@/lib/plugin-css";
 
 /**
  * Todas as páginas do site.
@@ -36,6 +37,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug?: 
       headers: { ...HTML_HEADERS, "Retry-After": "60", "Cache-Control": "no-store" },
     });
   }
+
+  // CSS dos plugins (Cookie Notice, CleanTalk) inline: nenhum arquivo bloqueando a primeira pintura
+  if (data.plugin_head) data = { ...data, plugin_head: await inlinePluginStyles(data.plugin_head) };
 
   if (data.status === 301 && data.redirect) {
     const to = data.redirect.startsWith(SITE_URL) ? data.redirect.slice(SITE_URL.length) || "/" : data.redirect;
