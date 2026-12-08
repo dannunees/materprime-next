@@ -736,7 +736,9 @@ export function featuredFigure(ctx: Ctx): Raw {
   if (!t || !isImg(t)) return raw("");
   const s = t.sizes?.large || t.sizes?.full || { url: t.url, width: t.width, height: t.height, srcset: "" };
   const alt = t.alt || ctx.post?.thumb_caption || ctx.title;
-  const sizes = s.width ? `(max-width: ${s.width}px) 100vw, ${s.width}px` : "";
+  // Celular: "80vw" faz telas de densidade média (ex.: 1,75x do teste do PageSpeed) usarem a versão de
+  // 600px (~25 KB) em vez da original (~90 KB); telas 2x/3x continuam recebendo a imagem grande.
+  const sizes = s.width ? `(max-width: ${s.width}px) 80vw, ${s.width}px` : "";
   return html`<figure class="mb-0">
                             <img
                                 src="${s.url}"

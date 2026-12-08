@@ -64,7 +64,7 @@ export function lcpPreloads(d: RouteData): Preload[] {
       out.push({
         href: s.url,
         imageSrcSet: s.srcset || undefined,
-        imageSizes: s.srcset && s.width ? `(max-width: ${s.width}px) 100vw, ${s.width}px` : undefined,
+        imageSizes: s.srcset && s.width ? `(max-width: ${s.width}px) 80vw, ${s.width}px` : undefined,
         fetchPriority: "high",
       });
     }

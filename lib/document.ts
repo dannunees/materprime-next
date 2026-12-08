@@ -65,7 +65,25 @@ function minifyHtml(html: string): string {
  * e sem a animação de entrada (que deixava a tela mudando no fim do carregamento e piorava o Speed Index).
  * O JS do plugin continua cuidando do clique em "Aceito" e da animação de saída.
  */
-const COOKIE_NOTICE_EARLY = `<style>#cookie-notice.mp-early.cookie-notice-visible.cn-animated{-webkit-animation:none!important;animation:none!important}</style><script>(function(){var n=document.getElementById("cookie-notice");if(!n||/(^|; )cookie_notice_accepted=/.test(document.cookie))return;n.classList.remove("cookie-notice-hidden");n.classList.add("cookie-notice-visible","mp-early")})();</script>`;
+const COOKIE_NOTICE_EARLY = `<style>#cookie-notice.mp-early.cookie-notice-visible.cn-animated{-webkit-animation:none!important;animation:none!important}</style><script>(function(){var n=document.getElementById("cookie-notice");if(!n||/(^|; )cookie_notice_accepted=/.test(document.cookie))return;n.classList.remove("cookie-notice-hidden");n.classList.add("cookie-notice-visible","mp-early");function ok(e){if(window.__mpPluginsReady)return;e.preventDefault();var t=(window.cnArgs&&parseInt(cnArgs.cookieTime,10))||86400,d=new Date(Date.now()+1e3*t);document.cookie=((window.cnArgs&&cnArgs.cookieName)||"cookie_notice_accepted")+"=true;expires="+d.toUTCString()+";path=/"+("https:"===location.protocol?";secure":"");n.classList.remove("cookie-notice-visible");n.classList.add("cookie-notice-hidden");document.body.classList.add("cookies-set","cookies-accepted")}[].forEach.call(n.querySelectorAll("[data-cookie-set]"),function(b){b.addEventListener("click",ok)})})();</script>`;
+
+/**
+ * Scripts dos plugins (Cookie Notice, CleanTalk): carregados só na primeira interação do visitante
+ * (toque, rolagem, mouse, teclado), como o "atrasar JS" do LiteSpeed fazia no WordPress.
+ * Assim nenhum JS de plugin compete com a primeira pintura. Os scripts usam os eventos
+ * load/DOMContentLoaded, que já passaram: o carregador chama esses ouvintes na hora.
+ */
+const PLUGIN_SCRIPT_LOADER = `<script>(function(){var done=false,evs=["pointerdown","keydown","touchstart","scroll","mousemove","wheel"];function run(){if(done)return;done=true;evs.forEach(function(e){removeEventListener(e,run,{passive:true})});var list=[].slice.call(document.querySelectorAll('script[type="text/mp-delay"]')),oW=window.addEventListener,oD=document.addEventListener;function wrap(o){return function(t,f,p){if(t==="load"||t==="DOMContentLoaded"){var self=this;setTimeout(function(){try{"function"==typeof f?f.call(self,new Event(t)):f&&f.handleEvent&&f.handleEvent(new Event(t))}catch(x){console.error(x)}},0);return}return o.apply(this,arguments)}}window.addEventListener=wrap(oW);document.addEventListener=wrap(oD);var i=0;function next(){if(i>=list.length){setTimeout(function(){window.addEventListener=oW;document.addEventListener=oD;window.__mpPluginsReady=true},100);return}var old=list[i++],s=document.createElement("script");for(var a=0;a<old.attributes.length;a++){var at=old.attributes[a];if(at.name!=="type"&&at.name!=="data-src")s.setAttribute(at.name,at.value)}var src=old.getAttribute("data-src");if(src){s.src=src;s.async=false;s.onload=s.onerror=next;old.parentNode.replaceChild(s,old)}else{s.text=old.text;old.parentNode.replaceChild(s,old);next()}}next()}evs.forEach(function(e){addEventListener(e,run,{passive:true})})})();</script>`;
+
+/** <script> dos plugins viram type="text/mp-delay" (não executam até o carregador rodar). */
+function delayScripts(html: string): string {
+  return html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (all, attrs: string, body: string) => {
+    if (/type=["']?(application\/ld\+json|text\/template)/i.test(attrs)) return all;
+    let a = attrs.replace(/\stype=(["'])[^"']*\1/i, "").replace(/\s(defer|async)(?=[\s>]|$)/gi, "");
+    a = a.replace(/\ssrc=(["'])([^"']+)\1/i, (_m, q: string, u: string) => ` data-src=${q}${u}${q}`);
+    return `<script type="text/mp-delay"${a}>${body}</script>`;
+  });
+}
 
 /** Documento HTML completo: o equivalente a header.php + template + footer.php do tema. */
 export function renderDocument(data: RouteData): string {
@@ -95,7 +113,8 @@ ${yoast}
 <style type="text/css" id="mp-theme-css">${themeCss(data.options || {})}</style>
 ${pCss ? `<style type="text/css" id="mp-${pageCssKey(template)}">${pCss}</style>` : ""}
 <style id="mp-critical-bs">${CRITICAL_BOOTSTRAP}</style>
-<link rel="preload" id="bootstrap-css-css" href="/assets/css/bootstrap.purged.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" id="bootstrap-css-css" href="/assets/css/bootstrap.purged.min.css" media="print" onload="this.media='all'">
+<style id="mp-cv">#banner-home~section,#banner-pages~section,main>section:nth-of-type(n+3),.site-footer{content-visibility:auto;contain-intrinsic-size:auto 800px}</style>
 <noscript><link rel="stylesheet" href="/assets/css/bootstrap.purged.min.css"></noscript>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png">
@@ -108,8 +127,9 @@ ${html}
 <script>window.MaterPrimeIntlConfig = ${JSON.stringify({ eager: eagerPhone })};</script>
 <script src="/assets/js/bootstrap.min.js" defer></script>
 <script src="/assets/js/site.min.js" defer></script>
-${data.plugin_footer || ""}
+${delayScripts(data.plugin_footer || "")}
 ${COOKIE_NOTICE_EARLY}
+${PLUGIN_SCRIPT_LOADER}
 </body>
 </html>`;
 }

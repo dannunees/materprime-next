@@ -1305,8 +1305,10 @@ footer { background-color: var(--footer-bg-color); }
 
 /* Bolinhas dos sliders: área de toque de 24px sem mudar o visual (borda transparente) */
 button.unidades-dot, button.prog-dot, button.mp-dot, button.prog-dot-mobile {
-    border: 7px solid transparent !important;
-    background-clip: padding-box !important;
+    /* padding (e não borda): bordas são arredondadas para o pixel do aparelho e a área ficava com 23px */
+    border: 0 !important;
+    padding: 7px !important;
+    background-clip: content-box !important;
     box-sizing: content-box !important;
     width: 10px !important; height: 10px !important; flex-shrink: 0 !important; /* 10 + 2x7 = 24px */
 }
