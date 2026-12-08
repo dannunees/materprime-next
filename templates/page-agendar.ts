@@ -42,7 +42,7 @@ export function pageAgendar(ctx: Ctx): Raw {
             <div class="col-12 col-lg-6 order-2 order-lg-4 d-flex flex-row flex-md-column align-items-lg-end justify-content-center justify-content-lg-end gap-3 mb-4">
                 <div class="col-6 col-lg-12 hm-badge hm-badge--floating">
                     <div class="hm-badge__icon text-primary px-2">
-                        <img src="https://materprime.com.br/wp-content/uploads/2026/08/icone-certificado.webp" width="30" height="44" alt="">
+                        <span aria-hidden="true" style="display:inline-block;width:30px;height:44px;background:url(/wp-content/uploads/2026/08/icone-certificado.webp) center / contain no-repeat;"></span>
                     </div>
                     <div class="hm-badge__text">
                         <p class="hm-badge__title mb-1">Referência em reprodução humana na América Latina</p>

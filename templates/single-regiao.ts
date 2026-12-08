@@ -118,7 +118,7 @@ export function singleRegiao(ctx: Ctx): Raw {
     </div>
 </section>
 <section id="consulta-online" class="py-5 position-relative overflow-hidden bg-white">
-    <img src="https://materprime.com.br/wp-content/uploads/2026/08/efeito-bg.webp" alt="" width="370" height="1014" class="position-absolute end-0 top-50 translate-middle-y d-none d-lg-block" style="z-index: 999;pointer-events: none;width: 12%;height: 100%;">
+    <span aria-hidden="true" class="position-absolute end-0 top-50 translate-middle-y d-none d-lg-block" style="z-index: 999;pointer-events: none;width: 12%;height: 100%;background: url(/wp-content/uploads/2026/08/efeito-bg.webp) center / 100% 100% no-repeat;"></span>
     <div class="container-lg position-relative" style="z-index: 2;">
         <div class="row justify-content-center mb-4 mb-lg-5">
             <div class="col-12 col-lg-10 text-center">
@@ -202,7 +202,7 @@ export function singleRegiao(ctx: Ctx): Raw {
     </div>
 </section>
 <section id="agendamento" class="py-5 position-relative bg-white">
-    <img src="https://materprime.com.br/wp-content/uploads/2026/08/efeito-bg.webp" alt="" width="370" height="1014" class="position-absolute start-0 top-50 d-none d-lg-block" style="z-index: 999;pointer-events: none;width: 12%;height: 100%;transform: rotate(180deg);">
+    <span aria-hidden="true" class="position-absolute start-0 top-50 d-none d-lg-block" style="z-index: 999;pointer-events: none;width: 12%;height: 100%;transform: rotate(180deg);background: url(/wp-content/uploads/2026/08/efeito-bg.webp) center / 100% 100% no-repeat;"></span>
     <div class="container-lg">
         <div class="agendamento-box p-4 p-lg-5 shadow-lg">
             <div class="row align-items-center">

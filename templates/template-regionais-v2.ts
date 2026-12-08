@@ -119,7 +119,7 @@ export function templateRegionaisV2(ctx: Ctx): Raw {
         <div class="mpv2-stats__box">
             ${(r.numeros || []).map((n: Dict, i: number) => html`
                 <div class="mpv2-stats__item mpv2-stats__item--${i + 1}">
-                    <div class="mpv2-stats__icon"><img src="${n.icone}" alt="" loading="lazy"></div>
+                    <div class="mpv2-stats__icon"><img src="${n.icone}" alt="" width="180" height="175" loading="lazy"></div>
                     <h2 class="mpv2-stats__title">${raw(n.titulo)}</h2>
                     <p class="mpv2-stats__text">${raw(n.texto)}</p>
                 </div>`)}
@@ -152,7 +152,7 @@ export function templateRegionaisV2(ctx: Ctx): Raw {
                                 <h3>${d.nome}</h3>
                                 <span class="mpv2-depo__time">${d.tempo}</span>
                             </div>
-                            <span class="mpv2-depo__stars" aria-label="${Number(d.nota) || 0} estrelas">
+                            <span class="mpv2-depo__stars" role="img" aria-label="${Number(d.nota) || 0} estrelas">
                                 ${raw(STAR.repeat(Math.max(1, Math.min(5, Number(d.nota) || 0))))}
                             </span>
                         </header>

@@ -6,7 +6,9 @@
          url('/assets/fonts/PlayfairDisplay-Regular.woff2') format('woff2');
     font-weight: 400; font-display: swap; font-style: normal;
 }
-h1, h2, h3, h4, h5, h6 { font-family:'PlayfairDisplay'}
+/* Fonte de reserva com as mesmas medidas da Playfair: o título não "pula" quando a fonte chega (CLS) */
+@font-face { font-family: 'Playfair Fallback'; src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Tinos'); size-adjust: 111.4%; ascent-override: 97.1%; descent-override: 22.5%; line-gap-override: 0%; }
+h1, h2, h3, h4, h5, h6 { font-family:'PlayfairDisplay', 'Playfair Fallback', serif}
 .megamenu-card-box,.header-top-bar,.main-navigation ul.sub-menu,.main-navigation ul.menu > li > a::before{background:#5C7442!important}
 .main-navigation ul.menu > li > a, .site-header .main-navigation ul.menu > li > a:hover,.main-navigation ul.menu > li > a{color:#5C7442!important}
 .btn-agendar-header, .botao-secondary a, a.bt-post, .botao-primary a, .botao-saiba-mais a,.main-navigation ul.sub-menu li:hover > a{background:#5C7442!important}

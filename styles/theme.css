@@ -1330,3 +1330,7 @@ button.unidades-dot, button.prog-dot, button.mp-dot, button.prog-dot-mobile {
 @media (max-width: 767.98px) {
     .nav-btn-custom.position-static { transform: translateY(-14px) !important; }
 }
+
+/* Fachada dos vídeos do YouTube (lib/youtube.ts): o player só carrega no clique */
+.mp-yt-facade { position: relative; }
+.mp-yt-facade:focus-visible { outline: 3px solid #7355B0; outline-offset: 2px; }

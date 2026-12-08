@@ -129,7 +129,7 @@ export function pageTelemedicina(ctx: Ctx): Raw {
                         <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-lg border">
                             ${
                               filled(videoUrl)
-                                ? html`<iframe src="${videoUrl}" title="${videoTitulo}" allowfullscreen></iframe>`
+                                ? ytFacadeOrIframe(videoUrl, videoTitulo)
                                 : raw('<div class="bg-dark d-flex align-items-center justify-content-center text-white"><p class="m-0">Insira a URL do vídeo no ACF (YouTube/Vimeo)</p></div>')
                             }
                         </div>
@@ -259,4 +259,17 @@ export function pageSobre(ctx: Ctx): Raw {
     </section>
     ${cta2(ctx, B.cta2)}
 </main>`;
+}
+
+
+/**
+ * Vídeo do YouTube como "fachada": miniatura + botão de play. O player (≈1 MB de JS e cookies de
+ * terceiros) só carrega no clique, como os outros vídeos do tema. Outros provedores: iframe normal.
+ */
+function ytFacadeOrIframe(url: string, title: string) {
+  const m = String(url).match(/(?:youtube(?:-nocookie)?\.com\/(?:embed\/|watch\?v=|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  if (!m) return html`<iframe src="${url}" title="${title}" allowfullscreen></iframe>`;
+  const id = m[1];
+  const src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+  return html`<button type="button" class="mp-yt-facade" aria-label="${`Reproduzir vídeo: ${title || "YouTube"}`}" data-src="${src}" data-title="${title}" onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.title=this.dataset.title;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.style.border='0';this.replaceWith(f)" style="display:block;border:0;padding:0;cursor:pointer;background:#000 url(https://i.ytimg.com/vi/${id}/hqdefault.jpg) center/cover no-repeat"><svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg></button>`;
 }

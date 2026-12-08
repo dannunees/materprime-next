@@ -138,7 +138,7 @@
 }
 .mpv2-form__field:first-of-type input { height: calc(var(--f) * 49.4); }
 .mpv2-form__field input::placeholder { color: #888; opacity: 1; }
-.mpv2-form__field select:invalid, .mpv2-form__field select option[value=""] { color: #888; }
+.mpv2-form__field select:invalid, .mpv2-form__field select option[value=""] { color: #767676; }
 .mpv2-form__field input:focus, .mpv2-form__field select:focus { border-color: #7355B0; }
 .mpv2-form__icon { position: absolute; left: calc(var(--f) * 21); top: 50%; transform: translateY(-50%); width: calc(var(--f) * 21); height: calc(var(--f) * 22); pointer-events: none; }
 .mpv2-form__icon--wpp { left: calc(var(--f) * 18); width: calc(var(--f) * 28); height: calc(var(--f) * 29); }
@@ -243,7 +243,7 @@
 }
 .mpv2-depo__card header { display: flex; justify-content: space-between; align-items: flex-start; }
 .mpv2-depo__card h3 { margin: 0; font-family: var(--ibm); font-weight: 500; font-size: calc(var(--cu) * 35.99); line-height: calc(var(--cu) * 46); color: #8B3A4E; }
-.mpv2-depo__time { display: block; margin-top: calc(var(--cu) * 4); font-family: var(--heebo); font-weight: 300; font-size: calc(var(--cu) * 21.59); line-height: calc(var(--cu) * 35); color: rgba(34,33,34,.5); }
+.mpv2-depo__time { display: block; margin-top: calc(var(--cu) * 4); font-family: var(--heebo); font-weight: 300; font-size: calc(var(--cu) * 21.59); line-height: calc(var(--cu) * 35); color: rgba(34,33,34,.62); }
 .mpv2-depo__stars { display: flex; gap: calc(var(--cu) * 11.6); margin-top: calc(var(--cu) * 13); }
 .mpv2-depo__stars svg { width: calc(var(--cu) * 24.3); height: calc(var(--cu) * 24.3); fill: #FFD600; }
 .mpv2-depo__card p {
@@ -701,3 +701,13 @@
 .unidades-dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #d7ccfa; cursor: pointer; }
 .unidades-dot.active { background: #9b79eb; }
 
+
+/* Área de toque mínima de 24px nas bolinhas (o visual da bolinha continua do mesmo tamanho) */
+.mpv2 .mpv2-dot {
+    padding: max(0px, calc((24px - var(--u) * 13.5) / 2)) !important;
+    box-sizing: content-box !important;
+    background-clip: content-box !important;
+}
+@media (max-width: 991.98px) {
+    .mpv2 .mpv2-dot { padding: max(0px, calc((24px - var(--m) * 9) / 2)) !important; }
+}

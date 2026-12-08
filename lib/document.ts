@@ -1,5 +1,6 @@
 import type { RouteData } from "./types";
 import { optimizeLcpImages } from "./lcp-images";
+import { youtubeFacades } from "./youtube";
 import { esc } from "./html";
 import { themeCss, pageCss, pageCssKey, CRITICAL_BOOTSTRAP } from "./styles";
 import { lcpPreloads } from "./preload";
@@ -88,7 +89,9 @@ function delayScripts(html: string): string {
 
 /** Documento HTML completo: o equivalente a header.php + template + footer.php do tema. */
 export function renderDocument(data: RouteData): string {
-  return minifyHtml(optimizeLcpImages(buildDocument(data)));
+  // Arquivos de mídia com o domínio de produção fixo no tema/conteúdo: mesma origem (sem conexão extra)
+  const doc = buildDocument(data).replace(/https?:\/\/(?:www\.)?materprime\.com\.br\/wp-content\//g, "/wp-content/");
+  return minifyHtml(optimizeLcpImages(youtubeFacades(doc)));
 }
 
 function buildDocument(data: RouteData): string {
@@ -114,9 +117,7 @@ ${yoast}
 <style type="text/css" id="mp-theme-css">${themeCss(data.options || {})}</style>
 ${pCss ? `<style type="text/css" id="mp-${pageCssKey(template)}">${pCss}</style>` : ""}
 <style id="mp-critical-bs">${CRITICAL_BOOTSTRAP}</style>
-<link rel="stylesheet" id="bootstrap-css-css" href="/assets/css/bootstrap.purged.min.css" media="print" onload="this.media='all'">
 <style id="mp-cv">#banner-home~section,#banner-pages~section,main>section:nth-of-type(n+3),.site-footer{content-visibility:auto;contain-intrinsic-size:auto 800px}</style>
-<noscript><link rel="stylesheet" href="/assets/css/bootstrap.purged.min.css"></noscript>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png">
 ${extras}

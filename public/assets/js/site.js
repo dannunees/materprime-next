@@ -129,6 +129,15 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         input._mpIntlInstance = iti;
         initialized.add(input);
+        // Acessibilidade: a biblioteca aponta aria-activedescendant para um item da lista de países que só
+        // existe com a lista aberta (o PageSpeed acusa ARIA inválido). Remove enquanto a lista está fechada.
+        const fixAria = function () {
+            const wrap = input.closest('.iti');
+            const flag = wrap && wrap.querySelector('[aria-activedescendant]');
+            if (flag && !document.getElementById(flag.getAttribute('aria-activedescendant'))) flag.removeAttribute('aria-activedescendant');
+        };
+        fixAria();
+        input.addEventListener('close:countrydropdown', fixAria);
     }
 
     function activateWithin(container) {
