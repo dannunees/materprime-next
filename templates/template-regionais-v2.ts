@@ -129,7 +129,7 @@ export function templateRegionaisV2(ctx: Ctx): Raw {
         <div class="mpv2-highlights__box">
             ${(r.destaques || []).map((d: Dict, i: number) => html`
                 <div class="mpv2-highlights__item mpv2-highlights__item--${i + 1}">
-                    <img class="mpv2-highlights__icon" src="${d.icone}" alt="" loading="lazy">
+                    ${d.icone ? html`<img class="mpv2-highlights__icon" src="${d.icone}" alt="" loading="lazy">` : ""}
                     <div>
                         <strong>${raw(d.titulo)}</strong>
                         <span>${raw(d.texto)}</span>

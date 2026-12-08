@@ -87,11 +87,30 @@ function delayScripts(html: string): string {
   });
 }
 
+/**
+ * O WordPress usava o lazy load do LiteSpeed em todas as imagens. Aqui: loading="lazy" em toda <img>
+ * do corpo que não define "loading", exceto as marcadas para carregar já (data-no-lazy, skip-lazy,
+ * fetchpriority="high") e as do cabeçalho.
+ */
+function lazyImages(doc: string): string {
+  const start = doc.indexOf("<body");
+  if (start < 0) return doc;
+  let headerEnd = doc.indexOf("</header>", start);
+  if (headerEnd < 0) headerEnd = start;
+  const head = doc.slice(0, headerEnd);
+  const rest = doc.slice(headerEnd).replace(/<img\b[^>]*>/gi, (tag) => {
+    if (/\sloading=/i.test(tag) || /data-no-lazy|skip-lazy|fetchpriority=["']high/i.test(tag)) return tag;
+    const t = tag.replace(/^<img\b/i, '<img loading="lazy"');
+    return /\sdecoding=/i.test(t) ? t : t.replace(/^<img\b/i, '<img decoding="async"');
+  });
+  return head + rest;
+}
+
 /** Documento HTML completo: o equivalente a header.php + template + footer.php do tema. */
 export function renderDocument(data: RouteData): string {
   // Arquivos de mídia com o domínio de produção fixo no tema/conteúdo: mesma origem (sem conexão extra)
   const doc = buildDocument(data).replace(/https?:\/\/(?:www\.)?materprime\.com\.br\/wp-content\//g, "/wp-content/");
-  return minifyHtml(optimizeLcpImages(youtubeFacades(doc)));
+  return minifyHtml(optimizeLcpImages(lazyImages(youtubeFacades(doc))));
 }
 
 function buildDocument(data: RouteData): string {
@@ -117,7 +136,6 @@ ${yoast}
 <style type="text/css" id="mp-theme-css">${themeCss(data.options || {})}</style>
 ${pCss ? `<style type="text/css" id="mp-${pageCssKey(template)}">${pCss}</style>` : ""}
 <style id="mp-critical-bs">${CRITICAL_BOOTSTRAP}</style>
-<style id="mp-cv">#banner-home~section,#banner-pages~section,main>section:nth-of-type(n+3),.site-footer{content-visibility:auto;contain-intrinsic-size:auto 800px}</style>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png">
 ${extras}

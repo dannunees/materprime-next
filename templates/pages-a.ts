@@ -1,5 +1,5 @@
 import { html, raw, Raw, filled, stripTags } from "@/lib/html";
-import { imgUrl, isImg } from "@/lib/img";
+import { dimsAttr, imgUrl, isImg } from "@/lib/img";
 import type { Dict, PostSummary } from "@/lib/types";
 import { Ctx, CHEVRON_LEFT, CHEVRON_RIGHT } from "./shared";
 import { bannerInternas, bannerDestaque, bannerContent, sidebarLinks, cta2, ctaHome, cta3, galeria, equipe, programas } from "./parts";
@@ -84,7 +84,7 @@ export function pageTelemedicina(ctx: Ctx): Raw {
     ${
       desk
         ? html`<picture class="banner-unidade__bg">
-            <source media="(max-width: 767px)" srcset="${mob}">
+            <source media="(max-width: 767px)" srcset="${mob}"${dimsAttr(a.imagem_de_destaque_mobile)}>
             <img src="${desk}" alt="${stripTags(titulo)}" class="w-100 h-100 object-fit-cover" ${dims} data-no-lazy="1" loading="eager" fetchpriority="high">
         </picture>`
         : ""

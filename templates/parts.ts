@@ -1,5 +1,5 @@
 import { html, raw, Raw, esc, filled, stripTags, nl2br } from "@/lib/html";
-import { imgTag, imgUrl, isImg, HERO_ATTRS } from "@/lib/img";
+import { dimsAttr, imgTag, imgUrl, isImg, HERO_ATTRS } from "@/lib/img";
 import type { Dict, PostSummary } from "@/lib/types";
 import { Ctx, ARROW_NE, WA_ICON_24, CHEVRON_LEFT, CHEVRON_RIGHT, socialIcons, breadcrumb } from "./shared";
 
@@ -446,7 +446,7 @@ export function bannerDestaque(ctx: Ctx, acf: Dict = ctx.acf): Raw {
     ${
       desk
         ? html`<picture class="banner-unidade__bg">
-            <source media="(max-width: 767px)" srcset="${imgUrl(mob)}">
+            <source media="(max-width: 767px)" srcset="${imgUrl(mob)}"${dimsAttr(mob)}>
             <img src="${imgUrl(desk)}" alt="${stripTags(titulo)}" width="1920" height="400" class="w-100 h-100 object-fit-cover" data-no-lazy="1" fetchpriority="${featuredLcp ? "auto" : "high"}" loading="eager" decoding="async">
         </picture>`
         : ""

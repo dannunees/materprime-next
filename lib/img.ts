@@ -99,3 +99,13 @@ export function logoImg(logo: WPImage | null | undefined, maxH: number, extra: A
 
 /** Equivalente a materprime_hero_img_attrs() */
 export const HERO_ATTRS = raw('data-no-lazy="1" loading="eager" fetchpriority="high"');
+
+/** width/height de uma imagem do WordPress (para <source> de <picture> com proporção diferente no celular). */
+export function dimsAttr(v: unknown): Raw {
+  if (isImg(v) && v.width && v.height) return raw(` width="${v.width}" height="${v.height}"`);
+  if (v && typeof v === "object") {
+    const o = v as { width?: number; height?: number };
+    if (o.width && o.height) return raw(` width="${o.width}" height="${o.height}"`);
+  }
+  return raw("");
+}

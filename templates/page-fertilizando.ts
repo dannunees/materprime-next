@@ -1,5 +1,5 @@
 import { html, raw, Raw, filled, stripTags } from "@/lib/html";
-import { imgUrl, isImg } from "@/lib/img";
+import { dimsAttr, imgUrl, isImg } from "@/lib/img";
 import type { Dict } from "@/lib/types";
 import { Ctx, WA_PATH } from "./shared";
 import { cta2 } from "./parts";
@@ -25,7 +25,7 @@ export function pageFertilizando(ctx: Ctx): Raw {
         ${
           desk
             ? html`<picture class="banner-unidade__bg">
-                <source media="(max-width: 767px)" srcset="${mob}">
+                <source media="(max-width: 767px)" srcset="${mob}"${dimsAttr(a.imagem_de_fundo_casal_mobile || deskV)}>
                 <img src="${desk}" alt="${stripTags(a.fs_hero_titulo)}" class="w-100 h-100 object-fit-cover" ${dims} data-no-lazy="1" loading="eager" fetchpriority="high">
             </picture>`
             : ""
