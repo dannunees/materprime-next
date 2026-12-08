@@ -1324,3 +1324,9 @@ button.unidades-dot, button.prog-dot, button.mp-dot, button.prog-dot-mobile {
 .estrutura-mp__track {
     scroll-behavior: auto !important;
 }
+
+/* Celular: setas dos carrosséis (position-static) herdavam translateY(-50%) e encostavam 1,5px nas
+   bolinhas de cima (o PageSpeed acusa áreas de toque sobrepostas). 3,5px mais abaixo, sem sobreposição. */
+@media (max-width: 767.98px) {
+    .nav-btn-custom.position-static { transform: translateY(-14px) !important; }
+}

@@ -8,6 +8,15 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   reactStrictMode: true,
+  // Otimizador de imagens da Vercel: usado só nas imagens principais (LCP) de cada página (lib/lcp-images.ts)
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [384, 480, 640, 750, 828, 1080, 1200, 1440, 1920, 2560],
+    imageSizes: [64, 128, 256],
+    qualities: [75],
+    minimumCacheTTL: 2678400, // 31 dias
+    remotePatterns: WP_URL ? [{ protocol: new URL(WP_URL).protocol.replace(":", "") as "https" | "http", hostname: new URL(WP_URL).hostname, pathname: "/wp-content/uploads/**" }] : [],
+  },
   async redirects() {
     if (!WP_URL) return [];
     return [

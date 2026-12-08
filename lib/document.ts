@@ -1,4 +1,5 @@
 import type { RouteData } from "./types";
+import { optimizeLcpImages } from "./lcp-images";
 import { esc } from "./html";
 import { themeCss, pageCss, pageCssKey, CRITICAL_BOOTSTRAP } from "./styles";
 import { lcpPreloads } from "./preload";
@@ -73,7 +74,7 @@ const COOKIE_NOTICE_EARLY = `<style>#cookie-notice.mp-early.cookie-notice-visibl
  * Assim nenhum JS de plugin compete com a primeira pintura. Os scripts usam os eventos
  * load/DOMContentLoaded, que já passaram: o carregador chama esses ouvintes na hora.
  */
-const PLUGIN_SCRIPT_LOADER = `<script>(function(){var done=false,evs=["pointerdown","keydown","touchstart","scroll","mousemove","wheel"];function run(){if(done)return;done=true;evs.forEach(function(e){removeEventListener(e,run,{passive:true})});var list=[].slice.call(document.querySelectorAll('script[type="text/mp-delay"]')),oW=window.addEventListener,oD=document.addEventListener;function wrap(o){return function(t,f,p){if(t==="load"||t==="DOMContentLoaded"){var self=this;setTimeout(function(){try{"function"==typeof f?f.call(self,new Event(t)):f&&f.handleEvent&&f.handleEvent(new Event(t))}catch(x){console.error(x)}},0);return}return o.apply(this,arguments)}}window.addEventListener=wrap(oW);document.addEventListener=wrap(oD);var i=0;function next(){if(i>=list.length){setTimeout(function(){window.addEventListener=oW;document.addEventListener=oD;window.__mpPluginsReady=true},100);return}var old=list[i++],s=document.createElement("script");for(var a=0;a<old.attributes.length;a++){var at=old.attributes[a];if(at.name!=="type"&&at.name!=="data-src")s.setAttribute(at.name,at.value)}var src=old.getAttribute("data-src");if(src){s.src=src;s.async=false;s.onload=s.onerror=next;old.parentNode.replaceChild(s,old)}else{s.text=old.text;old.parentNode.replaceChild(s,old);next()}}next()}evs.forEach(function(e){addEventListener(e,run,{passive:true})})})();</script>`;
+const PLUGIN_SCRIPT_LOADER = `<script>(function(){var done=false,ready=false,queued=null,evs=["pointerdown","keydown","touchstart","scroll","mousemove","wheel"];function hold(e){if(ready)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();queued=e.target}function run(){if(done)return;done=true;evs.forEach(function(e){removeEventListener(e,run,{passive:true})});document.addEventListener("click",hold,true);var list=[].slice.call(document.querySelectorAll('script[type="text/mp-delay"]')),oW=window.addEventListener,oD=document.addEventListener;function wrap(o){return function(t,f,p){if(t==="load"||t==="DOMContentLoaded"){var self=this;setTimeout(function(){try{"function"==typeof f?f.call(self,new Event(t)):f&&f.handleEvent&&f.handleEvent(new Event(t))}catch(x){console.error(x)}},0);return}return o.apply(this,arguments)}}window.addEventListener=wrap(oW);document.addEventListener=wrap(oD);var i=0;function next(){if(i>=list.length){setTimeout(function(){window.addEventListener=oW;document.addEventListener=oD;window.__mpPluginsReady=ready=true;document.removeEventListener("click",hold,true);if(queued&&document.contains(queued)){var q=queued;queued=null;q.click()}},60);return}var old=list[i++],s=document.createElement("script");for(var a=0;a<old.attributes.length;a++){var at=old.attributes[a];if(at.name!=="type"&&at.name!=="data-src")s.setAttribute(at.name,at.value)}var src=old.getAttribute("data-src");if(src){s.src=src;s.async=false;s.onload=s.onerror=next;old.parentNode.replaceChild(s,old)}else{s.text=old.text;old.parentNode.replaceChild(s,old);next()}}next()}evs.forEach(function(e){addEventListener(e,run,{passive:true})})})();</script>`;
 
 /** <script> dos plugins viram type="text/mp-delay" (não executam até o carregador rodar). */
 function delayScripts(html: string): string {
@@ -87,7 +88,7 @@ function delayScripts(html: string): string {
 
 /** Documento HTML completo: o equivalente a header.php + template + footer.php do tema. */
 export function renderDocument(data: RouteData): string {
-  return minifyHtml(buildDocument(data));
+  return minifyHtml(optimizeLcpImages(buildDocument(data)));
 }
 
 function buildDocument(data: RouteData): string {
@@ -125,8 +126,9 @@ ${data.plugin_head || ""}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 ${html}
 <script>window.MaterPrimeIntlConfig = ${JSON.stringify({ eager: eagerPhone })};</script>
-<script src="/assets/js/bootstrap.min.js" defer></script>
-<script src="/assets/js/site.min.js" defer></script>
+${eagerPhone
+  ? `<script src="/assets/js/bootstrap.min.js" defer></script>\n<script src="/assets/js/site.min.js" defer></script>`
+  : `<script type="text/mp-delay" data-src="/assets/js/bootstrap.min.js"></script>\n<script type="text/mp-delay" data-src="/assets/js/site.min.js"></script>`}
 ${delayScripts(data.plugin_footer || "")}
 ${COOKIE_NOTICE_EARLY}
 ${PLUGIN_SCRIPT_LOADER}
