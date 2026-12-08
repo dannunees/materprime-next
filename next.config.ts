@@ -32,11 +32,8 @@ const nextConfig: NextConfig = {
         source: "/assets/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
-      {
-        // Mídias do WordPress (repassadas ao CMS): cache longo no navegador e na CDN
-        source: "/wp-content/uploads/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400" }],
-      },
+      // Mídias do WordPress (/wp-content/uploads): sem cabeçalho de cache próprio. Usa o do CMS, para que
+      // uma resposta de erro do CMS (ex.: bloqueio momentâneo do Cloudflare) nunca fique guardada no navegador.
     ];
   },
 };
