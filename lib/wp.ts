@@ -51,6 +51,11 @@ async function wpFetch(endpoint: string, tags: string[] = ["wp"]): Promise<unkno
   return JSON.parse(rewriteUrls(text));
 }
 
+/** Tag de cache de uma URL (usada pela revalidação seletiva). */
+export function pathTag(path: string): string {
+  return ("path:" + path).slice(0, 250);
+}
+
 export function normalizePath(slug?: string[]): string {
   if (!slug || slug.length === 0) return "/";
   return "/" + slug.map((s) => decodeURIComponent(s)).join("/") + "/";
@@ -61,7 +66,8 @@ export const getRoute = cache(async (path: string, search?: string, paged?: stri
   const qs = new URLSearchParams({ path });
   if (search) qs.set("s", search);
   if (paged) qs.set("paged", paged);
-  return (await wpFetch(`/materprime/v1/route?${qs.toString()}`)) as RouteData;
+  // tag por URL: permite revalidar só a página editada, de forma imediata
+  return (await wpFetch(`/materprime/v1/route?${qs.toString()}`, ["wp", pathTag(path)])) as RouteData;
 });
 
 export async function getAllPaths(): Promise<{ path: string; type: string; modified: string }[]> {

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Mater Prime Headless
  * Description: Expõe o conteúdo do WordPress (posts, páginas, ACF, Redux, menus, Yoast) para o front-end Next.js e dispara a revalidação das páginas quando algo é salvo.
- * Version:     1.1.3
+ * Version:     1.1.4
  * Author:      Mater Prime
  * Requires PHP: 8.0
  *

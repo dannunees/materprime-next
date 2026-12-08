@@ -4,7 +4,8 @@ if (!defined('ABSPATH')) exit;
 /**
  * Revalidação on-demand do Next.js.
  * Qualquer alteração de conteúdo marca o cache para limpar; no fim da requisição
- * é feita UMA chamada para /api/revalidate do Next (todas as páginas são regeneradas sob demanda).
+ * é feita UMA chamada para /api/revalidate do Next: a URL editada expira na hora e as demais
+ * páginas são atualizadas em segundo plano (stale-while-revalidate), sem perder o cache.
  *
  * Como vários blocos do site leem dados de outras páginas (Home, Sobre, médicos, opções do Redux,
  * menus, avaliações do Google salvas pelo n8n), a revalidação é global: é a forma segura de garantir
@@ -49,7 +50,7 @@ add_action('shutdown', function () {
     $GLOBALS['mph_revalidate_pending'] = array();
 });
 
-function mph_send_revalidate($items = array()) {
+function mph_send_revalidate($items = array(), $hard = false) {
     $front  = mph_frontend_url();
     $secret = mph_setting('revalidate_secret', '');
     if (!$front || !$secret) return false;
@@ -59,7 +60,7 @@ function mph_send_revalidate($items = array()) {
         'timeout'  => 3,
         'blocking' => false,
         'headers'  => array('Content-Type' => 'application/json', 'x-revalidate-secret' => $secret),
-        'body'     => wp_json_encode(array('tags' => array('wp'), 'paths' => array_values(array_unique($paths)))),
+        'body'     => wp_json_encode(array('tags' => array('wp'), 'paths' => array_values(array_unique($paths)), 'mode' => $hard ? 'hard' : 'swr')),
     ));
     return true;
 }
@@ -76,7 +77,7 @@ add_action('admin_bar_menu', function ($bar) {
 
 add_action('admin_post_mph_revalidate', function () {
     if (!current_user_can('edit_pages') || !check_admin_referer('mph_revalidate')) wp_die('Sem permissão');
-    mph_send_revalidate(array(array('reason' => 'manual', 'paths' => array())));
+    mph_send_revalidate(array(array('reason' => 'manual', 'paths' => array())), true);
     wp_safe_redirect(wp_get_referer() ?: admin_url());
     exit;
 });

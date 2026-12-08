@@ -130,7 +130,6 @@ function buildDocument(data: RouteData): string {
 ${isProductionHost() ? "" : "<meta name='robots' content='noindex, nofollow' />\n"}${GTM_SCRIPT}
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <link rel="preload" href="/assets/fonts/IBMPlexSans-Bold-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/Heebo-Light-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${preloadTags(data)}
 ${yoast}
 <style type="text/css" id="mp-theme-css">${themeCss(data.options || {})}</style>
