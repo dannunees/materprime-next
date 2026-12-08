@@ -52,6 +52,22 @@ export function proxy(req: NextRequest) {
   return NextResponse.next();
 }
 
+/**
+ * O proxy só roda nos endereços que precisam dele. As páginas normais do site NÃO passam por aqui:
+ * vão direto do cache da Vercel para o visitante. (Rodar o proxy em toda página acrescentava uma
+ * execução de função por visita, com tempo de resposta variável — de 50 ms a mais de 600 ms.)
+ */
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|assets/).*)"],
+  matcher: [
+    "/wp-content/:path*",
+    "/wp-includes/:path*",
+    "/wp-json/:path*",
+    "/feed/",
+    "/:path*/feed/",
+    // arquivos com extensão (sitemaps, xmlrpc.php, PDFs etc.), menos os do próprio Next/assets
+    "/((?!_next/|assets/).*\\.[A-Za-z0-9]{2,5})",
+    // busca (?s=) e REST API no formato ?rest_route=
+    { source: "/:path*", has: [{ type: "query", key: "s" }] },
+    { source: "/:path*", has: [{ type: "query", key: "rest_route" }] },
+  ],
 };
